@@ -145,7 +145,7 @@
 <header>
   <div class="brand"><span class="mark" aria-hidden="true"></span> Signet</div>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: <strong>12 August 2026</strong> &nbsp;·&nbsp; Last updated: 12 August 2026</p>
+  <p class="meta">Effective date: <strong>13 September 2026</strong> &nbsp;·&nbsp; Last updated: 13 September 2026</p>
 </header>
 
 <p class="lead">This Privacy Policy explains how <strong>Signet</strong> (the “App”), published by
@@ -155,10 +155,10 @@ on-device batch photo watermarking app for Android (package <code>com.nyxelium.s
 <div class="card tldr">
   <strong>The short version</strong>
   <ul>
-    <li>Your selected photos, watermark text, logos, drafts and exports are processed <strong>on your device</strong>. We do not run a server that receives them, and we cannot see them.</li>
+    <li>Your selected photos, watermark text, logos, drafts and exports are processed <strong>on your device</strong>. We do not upload this content to a Signet server during watermarking.</li>
     <li>Signet does <strong>not</strong> sell or share your personal data for advertising.</li>
     <li>The initial Android release has no account, advertising, subscription or in-app purchase.</li>
-    <li>Analytics, crash reporting and performance collection are disabled in this release.</li>
+    <li>Remote diagnostics are optional and off until you choose to enable them in a build that supports them. Builds showing “Unavailable” in Settings send no Signet diagnostics.</li>
     <li>Original photos are not modified. Successful exports are saved as new files to a destination you choose.</li>
   </ul>
 </div>
@@ -179,19 +179,21 @@ on-device batch photo watermarking app for Android (package <code>com.nyxelium.s
 <p>Selected media is treated as read-only. Signet may make an app-owned working copy while a draft or export is active. Temporary files are used only to complete that job and are not repurposed for advertising, analytics, profiling or machine-learning training.</p>
 
 <h2>3. Exports and sharing</h2>
-<p>Every successful export is a new file. Signet does not overwrite or alter your original photo. In this release, exported files are saved to Android’s shared media collection so they can appear in compatible gallery and photo apps.</p>
-<p>If you choose to share an export, Android’s system share interface lets you choose the receiving app or person. That transfer is initiated and controlled by you. The receiving service handles the file under its own privacy policy.</p>
+<p>Every successful export is a new file. Signet does not overwrite or alter your original photo. You can save exported files to Android’s shared media collection, where compatible gallery apps can show them, or to a folder you select through Android’s system folder picker. Folder access is limited to the destination you grant, and Android may retain that permission for later exports. You can choose a different destination or revoke access through Android’s controls.</p>
+<p>If you choose to share an export, Android’s system share interface lets you choose the receiving app or person. Signet grants the receiving app temporary read access to the selected export. That transfer is initiated and controlled by you. The receiving service handles the file under its own privacy policy.</p>
 
-<h2>4. Data collected or transmitted by Nyxelium</h2>
-<p>The initial Android release does not transmit personal data or app-usage data to Nyxelium. In particular, it has:</p>
+<h2>4. Optional remote diagnostics and support</h2>
+<p>The current disabled-diagnostics build does not send Signet app-usage or diagnostic data. In a build that supports remote diagnostics, collection is off by default and starts only after you turn on <strong>Remote diagnostics</strong> in Settings. This choice is optional worldwide; photo selection, editing and export work without it. You can turn it off in Settings to stop future collection. Turning it off does not erase information already sent.</p>
+<p>When you opt in, we use Google’s Firebase Analytics, Crashlytics and Performance Monitoring to understand app use, diagnose failures and improve reliability. Information may include:</p>
 <ul>
-  <li>no Signet account or login;</li>
-  <li>no advertising or advertising identifier access;</li>
-  <li>no subscription or in-app purchase;</li>
-  <li>no enabled analytics, crash-reporting or performance collection;</li>
-  <li>no cloud media processing or backup operated by Nyxelium.</li>
+  <li><strong>App interactions:</strong> screens and workflow actions, export results, format and feature categories, and ranges for batch size, layer count and elapsed time.</li>
+  <li><strong>Crash and performance diagnostics:</strong> technical crash traces, app-start and screen timing, app/version information, operating system and device characteristics.</li>
+  <li><strong>Installation identifiers and connection information:</strong> pseudonymous app-instance or installation identifiers provided by the SDKs. Google processes connection information such as IP addresses; Performance Monitoring can derive a country from an IP address. These are not anonymous data merely because Signet has no account.</li>
 </ul>
-<p>Google Play and the Android operating system may process information independently to distribute, secure and operate apps. Their handling is governed by Google’s policies, not by a Signet application server.</p>
+<p>Signet’s custom telemetry uses reviewed categories and ranges. It does not include your photos, thumbnails, watermark text, logos, filenames, paths, folder names, content URIs, EXIF/GPS values or other media content. Vendor SDKs also process technical information under their own documented behavior; the custom-event allowlist does not describe every SDK transport field.</p>
+<p>Signet has no login, advertising, subscription or in-app purchase in the initial release. We do not request advertising-ID access, enable advertising consent or use diagnostics to personalize advertising. We do not operate cloud media processing or media backup. Google processes diagnostics for these services and may process information outside your country under applicable safeguards; see <a href="https://firebase.google.com/support/privacy/">Firebase privacy and security information</a> and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
+<p>If you email support, we receive the email address, message and any attachments you choose to send. We use them to respond, investigate the reported issue and handle privacy requests. Do not send private photos, logos or metadata unless a sanitized sample is necessary and agreed with support.</p>
+<p>Google Play and Android may process information independently to distribute, secure and operate apps. Opening our policy or support website in your browser is also separate from Signet’s optional in-app diagnostics.</p>
 
 <h2>5. Permissions</h2>
 <table>
@@ -199,6 +201,9 @@ on-device batch photo watermarking app for Android (package <code>com.nyxelium.s
   <tbody>
     <tr><td><strong>System photo/file picker</strong></td><td>To read only the photos and logo files you deliberately select.</td></tr>
     <tr><td><strong>Shared media collection</strong></td><td>To save the new JPEG or PNG copies you ask Signet to create.</td></tr>
+    <tr><td><strong>Selected destination folder</strong></td><td>To create exports only in the folder you grant through Android’s system picker.</td></tr>
+    <tr><td><strong>Foreground export service</strong></td><td>To keep an active export running when Signet is backgrounded. Android manages its status notification and may still terminate work under resource pressure.</td></tr>
+    <tr><td><strong>Network access</strong></td><td>For optional remote diagnostics when supported and enabled. Core media processing stays on-device.</td></tr>
   </tbody>
 </table>
 <p class="note">The production release does not request location, contacts, camera, microphone, advertising ID, broad photo-library or all-files permissions.</p>
@@ -208,7 +213,10 @@ on-device batch photo watermarking app for Android (package <code>com.nyxelium.s
 
 <h2>7. Retention and deletion</h2>
 <p>Drafts, app-owned working copies and preferences remain locally only for as long as needed by the App’s workflow or until you remove them, clear Signet’s storage or uninstall the App. Exported files remain in the destination you selected until you delete them using Android or another file-management app.</p>
-<p>Because Nyxelium does not receive this content, we cannot retrieve, restore or remotely delete it for you.</p>
+<p>Because Nyxelium does not receive this local media through the App, we cannot retrieve, restore or remotely delete it for you.</p>
+<p>For builds with optional diagnostics, our launch retention policy is two months for Analytics event/user-level data, without extending that window on new activity. Aggregated Analytics reports are not subject to that event/user retention window. Google’s documented service retention is 90 days for Crashlytics crash traces and associated identifiers, 30 days for IP-associated Performance events, and 60 days for installation-associated or de-identified Performance data, before removal from live and backup systems begins. See <a href="https://firebase.google.com/support/privacy/">Firebase retention details</a> and <a href="https://support.google.com/analytics/answer/7667196?hl=en">Analytics retention controls</a>. These service windows do not apply to your local photos.</p>
+<p>Turning diagnostics off, clearing local app storage or uninstalling Signet does not by itself delete diagnostics already held by Google. You may request deletion using the email below. We will use the provider’s supported tools for records we can identify and explain any identification or service limitations. Signet has no account, and your email address alone cannot identify a pseudonymous installation; the current App does not display that installation identifier. Do not send photos or other private content to establish identity.</p>
+<p>Support correspondence is kept while a request is active and normally removed within 90 days after resolution, unless a longer period is needed for a legal obligation or an unresolved dispute.</p>
 
 <h2>8. Security</h2>
 <p>Signet relies on Android’s application sandbox, system content interfaces and scoped media storage to limit access. Device backups and device-to-device transfer of Signet’s private working data are disabled in this release. No method of local storage is completely risk-free, so keep your device and operating system protected and up to date.</p>
@@ -217,13 +225,13 @@ on-device batch photo watermarking app for Android (package <code>com.nyxelium.s
 <p>Signet is intended for photographers, creators, online sellers and other general productivity users. It is not directed to children under 13, or the equivalent minimum age in the user’s country, and we do not knowingly collect personal data from children.</p>
 
 <h2>10. Your rights and requests</h2>
-<p>Depending on where you live, privacy law may provide rights over personal data. Most Signet content stays only on your device, where you control it directly. If you have a question or believe information has reached us through a support request, contact us using the address below.</p>
+<p>Depending on where you live, privacy law may provide rights over personal data. Most Signet content stays only on your device, where you control it directly. You can ask about access, correction, deletion or other applicable rights using the address below, including for support correspondence or optional diagnostics. We may need limited additional information to identify the relevant records. Where applicable, you may also complain to your local data-protection authority.</p>
 
 <h2>11. Changes to this policy</h2>
-<p>We may update this policy when Signet’s features, service providers or legal requirements change. We will update the date at the top of this page and provide additional notice where required. We will revise this policy and the applicable store disclosures before enabling advertising, purchases or remote diagnostics in a future release.</p>
+<p>We may update this policy when Signet’s features, service providers or legal requirements change. We will update the date at the top of this page and provide additional notice where required. We will revise this policy and the applicable store disclosures before enabling advertising, purchases or changing the scope of remote diagnostics.</p>
 
 <h2>12. Contact us</h2>
-<p>If you have questions or privacy requests:</p>
+<p>For privacy questions or deletion requests, email us with the subject <strong>Signet privacy request</strong>. Include the app version and the kind of data concerned; do not include private media:</p>
 <p><strong>Nyxelium</strong><br>Email: <a href="mailto:kowalski.dev07@gmail.com">kowalski.dev07@gmail.com</a></p>
 
 <footer>

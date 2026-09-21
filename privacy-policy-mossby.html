@@ -20,287 +20,209 @@
 <meta name="twitter:description" content="How Mossby stores garden data locally and handles optional, consent-gated usage analytics.">
 <meta name="twitter:image" content="https://lkowalskil.github.io/assets/img/mossby-icon.png">
 <style>
-  :root{
-    --green:#15A35F; --bright:#2EC46F; --ink:#0F1A14; --ink-soft:#4A5A50;
-    --cream:#F6F8F5; --amber:#F0B429; --line:#E2EAE4; --card:#FFFFFF;
+  :root {
+    --green:#147a4b; --bright:#2ec46f; --ink:#0f1a14; --soft:#4a5a50;
+    --cream:#f6f8f5; --line:#dfe8e1; --card:#fff; --warm:#fff8df;
   }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
+  * { box-sizing:border-box }
+  html { -webkit-text-size-adjust:100% }
+  body {
     margin:0; background:var(--cream); color:var(--ink);
     font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
-  .wrap{max-width:760px; margin:0 auto; padding:40px 22px 80px}
-  header{border-bottom:2px solid var(--line); padding-bottom:22px; margin-bottom:32px}
-  .brand{display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; color:var(--green)}
-  .brand .dot{width:14px; height:14px; border-radius:50%; background:var(--bright)}
-  h1{font-size:30px; line-height:1.2; margin:18px 0 8px}
-  h2{font-size:21px; margin:38px 0 10px; padding-top:6px}
-  h3{font-size:17px; margin:24px 0 6px}
-  .meta{color:var(--ink-soft); font-size:14px}
-  a{color:var(--green); text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere}
-  a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-  ul{padding-left:22px}
-  li{margin:6px 0}
-  .lead{font-size:17px; color:var(--ink-soft)}
-  .card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:18px 20px; margin:18px 0;
-  }
-  .tldr{border-left:4px solid var(--green)}
-  table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
-  th{background:#EEF6F0; font-weight:600}
-  code{background:#EEF2EE; padding:1px 6px; border-radius:5px; font-size:13px}
-  .note{font-size:13.5px; color:var(--ink-soft); margin-top:6px}
-  footer{margin-top:54px; padding-top:20px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:13.5px}
-  @media(max-width:480px){.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:max(64px,env(safe-area-inset-bottom))}h1{font-size:28px}.card{padding:16px}}
-  @media (prefers-color-scheme: dark){
-    :root{--cream:#0F1512; --ink:#EAF2EC; --ink-soft:#9DB0A4; --line:#22302A; --card:#15201B}
-    th{background:#152019}
-    code{background:#1B2620}
+  .wrap { max-width:780px; margin:0 auto; padding:40px 22px 80px }
+  header { border-bottom:2px solid var(--line); padding-bottom:22px; margin-bottom:30px }
+  .brand { display:flex; align-items:center; gap:12px; font-size:20px; font-weight:750; color:var(--green) }
+  .leaf { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:#e4f5e9 }
+  h1 { margin:18px 0 8px; font-size:clamp(2rem,7vw,2.7rem); line-height:1.1 }
+  h2 { margin:38px 0 10px; font-size:21px; line-height:1.3 }
+  .meta,.note,footer { color:var(--soft) }
+  .meta,.note,footer { font-size:14px }
+  .lead { font-size:17px; color:var(--soft) }
+  .card { margin:22px 0; padding:20px 22px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 28px rgba(15,26,20,.045) }
+  .card { border-left:5px solid var(--bright) }
+  ul { padding-left:23px }
+  li { margin:7px 0 }
+  a { color:var(--green); text-underline-offset:2px; overflow-wrap:anywhere }
+  code { padding:2px 6px; border-radius:6px; background:#edf2ee; font-size:13px }
+  .table-wrap { overflow-x:auto; margin:14px 0 }
+  table { width:100%; border-collapse:collapse; font-size:14px; line-height:1.5 }
+  th,td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line) }
+  th { color:var(--soft); font-weight:650 }
+  footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--line) }
+  @media (prefers-color-scheme: dark) {
+    :root { --green:#5fd394; --cream:#0f1512; --ink:#eaf2ec; --soft:#a4b5aa; --line:#26362e; --card:#16211b; --warm:#302b18 }
+    .leaf,code { background:#1e3528 }
   }
 </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://lkowalskil.github.io/about.html#person",
-        "name": "Yehor Kovalchuk",
-        "url": "https://lkowalskil.github.io/about.html",
-        "jobTitle": "Android developer",
-        "worksFor": {
-          "@id": "https://lkowalskil.github.io/#organization"
-        },
-        "sameAs": [
-          "https://github.com/lKowalskil"
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://lkowalskil.github.io/#organization",
-        "name": "Nyxelium",
-        "url": "https://lkowalskil.github.io/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://lkowalskil.github.io/assets/img/nyxelium-logo.png",
-          "width": 512,
-          "height": 512
-        },
-        "email": "kowalski.dev07@gmail.com",
-        "founder": {
-          "@id": "https://lkowalskil.github.io/about.html#person"
-        },
-        "sameAs": [
-          "https://github.com/lKowalskil"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://lkowalskil.github.io/#website",
-        "name": "Nyxelium",
-        "url": "https://lkowalskil.github.io/",
-        "inLanguage": "en",
-        "publisher": {
-          "@id": "https://lkowalskil.github.io/#organization"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://lkowalskil.github.io/privacy-policy-mossby.html#webpage",
-        "url": "https://lkowalskil.github.io/privacy-policy-mossby.html",
-        "name": "Mossby Privacy Policy",
-        "description": "Privacy Policy for the Mossby plant-care app by Nyxelium.",
-        "dateModified": "2026-09-02",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@id": "https://lkowalskil.github.io/#website"
-        },
-        "publisher": {
-          "@id": "https://lkowalskil.github.io/#organization"
-        },
-        "about": {
-          "@type": "MobileApplication",
-          "name": "Mossby",
-          "operatingSystem": "ANDROID",
-          "publisher": {
-            "@id": "https://lkowalskil.github.io/#organization"
-          }
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://lkowalskil.github.io/privacy-policy-mossby.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Nyxelium",
-            "item": "https://lkowalskil.github.io/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Privacy Policies",
-            "item": "https://lkowalskil.github.io/privacy-policy.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Mossby Privacy Policy",
-            "item": "https://lkowalskil.github.io/privacy-policy-mossby.html"
-          }
-        ]
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
+  <header>
+    <div class="brand"><span class="leaf" aria-hidden="true">🌿</span> Mossby</div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: <strong>15 August 2026</strong> · Last updated: 18 September 2026</p>
+  </header>
 
-<header>
-  <div class="brand"><span class="dot"></span> Mossby</div>
-  <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: <strong>15 August 2026</strong> &nbsp;·&nbsp; Last updated: 2 September 2026</p>
-</header>
+  <p class="lead">This Privacy Policy explains how <strong>Mossby</strong> (the “App”), published by <strong>Nyxelium</strong> (“we”, “us”, “our”), handles information. Mossby is a plant-care and reminder app for Android, available on Google Play with package name <code>com.nyxelium.mossby</code>.</p>
+  <p>This policy is published at <a href="https://lkowalskil.github.io/privacy-policy-mossby">https://lkowalskil.github.io/privacy-policy-mossby</a>. You can also open it from inside the App: <strong>You → Privacy → Privacy policy</strong>.</p>
 
-<p class="lead">This Privacy Policy explains how <strong>Mossby</strong> (the “App”), published by
-<strong>Nyxelium</strong> (“we”, “us”, “our”), handles information when you use the App. Mossby is a
-plant-care and watering-reminder app available on Google Play (package
-<code>com.nyxelium.mossby</code>).</p>
+  <section class="card" aria-labelledby="short-version">
+    <h2 id="short-version" style="margin-top:0">The short version</h2>
+    <ul>
+      <li>The App works without an account. There is no advertising, no crash-reporting SDK, and nothing to purchase.</li>
+      <li>We never collect, transmit, sell, or share your plant data, photos, notes, schedules, or the name you enter for the greeting. Those stay on your device.</li>
+      <li>The App includes <strong>optional</strong> usage measurement (Google Analytics for Firebase). It is <strong>off until you switch it on</strong>, wherever you are. The control is in <strong>You → Privacy</strong>, the App shows you a notice that asks before anything is collected, and switching it off stops collection immediately.</li>
+      <li>That measurement sends pseudonymous, pre-defined events — which screens are opened, whether reminders schedule correctly, where something failed — together with a random App-instance ID and coarse technical context. The events are not anonymous: the ID links them to one installation of the App, though not to your name. It cannot send your text or your photos. See section 4.</li>
+      <li>Google may process those events in the United States. Section 9 explains the safeguards, and section 8 how long they are kept (2 months).</li>
+      <li>Your content is stored in the App’s private storage on your device.</li>
+      <li>Android automatic cloud backup and device-to-device transfer are disabled for App data.</li>
+      <li>You may manually export a backup file to a location you choose. Photos are not included.</li>
+    </ul>
+    <p class="note"><strong>Which version am I reading about?</strong> This policy describes the App as it is now. If the copy of Mossby on your device has no <strong>Help improve Mossby</strong> switch under <strong>You → Privacy</strong>, it is an older build: it contains no analytics SDK at all and makes no network request of any kind.</p>
+  </section>
 
-<div class="card tldr">
-  <strong>The short version</strong>
+  <h2>1. Information stored on your device</h2>
+  <p>Mossby stores the following locally so its features work:</p>
   <ul>
-    <li>The App works without an account. There is no advertising, no crash-reporting SDK, and nothing to purchase.</li>
-    <li>Your plants, photos, notes, schedules and greeting name stay on your device. We do not sell or share them.</li>
-    <li>The App includes <strong>optional</strong> Google Analytics for Firebase measurement. In the EEA, the UK and Switzerland it is <strong>off until you switch it on</strong>; elsewhere it is <strong>on by default and you can switch it off</strong>. The control is in <strong>You → Privacy</strong>, and the App shows you a one-time notice saying which of the two applies to you.</li>
-    <li>If enabled, Analytics collects three optional data types: App interactions, a random App-instance ID, and approximate location derived by Google from a masked IP address. These are used for Analytics and are not shared.</li>
-    <li>Android automatic cloud backup and device-to-device transfer are disabled. A manual backup is created only when you choose it; photos are not included.</li>
+    <li><strong>Garden data</strong> — plants, zones, pots, care tasks, history, streaks, custom catalog entries, and catalog preferences.</li>
+    <li><strong>Photos</strong> — photos you choose for plants are copied to App-private storage.</li>
+    <li><strong>Preferences</strong> — language, appearance, onboarding progress, reminder settings, and your measurement choice.</li>
   </ul>
-  <p class="note"><strong>Which version am I reading about?</strong> This policy describes Mossby as it ships today. If the copy on your device has no <strong>Help improve Mossby</strong> switch under <strong>You → Privacy</strong>, it is an older build: it contains no Analytics SDK and makes no network request of any kind.</p>
-</div>
+  <p>We do not operate a server that receives this information and cannot view or recover it. You can remove garden data inside the App. Clearing the App’s storage or uninstalling it removes the local data, subject to the behavior of your operating system.</p>
 
-<h2>1. Information stored on your device</h2>
-<p>Mossby is designed to work offline. The following stays on your device and is not transmitted to us:</p>
-<ul>
-  <li><strong>Plant & garden data</strong> — the plants, zones, pots, care tasks, watering history and streaks you create.</li>
-  <li><strong>Photos</strong> — any photo you attach to a plant. Photos are copied into the App’s private storage and are <strong>not uploaded</strong> to us or any third party.</li>
-  <li><strong>Preferences</strong> — theme, language, notification and analytics settings.</li>
-</ul>
-<p>This data is removed when you delete the App or clear its storage. Because it never leaves your device, we cannot retrieve or restore it for you.</p>
+  <h2>2. Manual backup and restore</h2>
+  <p>Mossby lets you create a plain-JSON backup through the operating system’s save sheet and restore a file you explicitly select. You control the destination. If you choose a cloud-storage provider or another third-party location, that provider handles the file under its own terms and privacy policy.</p>
+  <p>The backup contains garden structure, schedules, care history, custom plants, and catalog preferences. <strong>Plant photos are excluded</strong>, as are device-specific photo paths and App preferences. Mossby does not automatically upload or read backup files.</p>
 
-<h2>2. Manual backup and restore</h2>
-<p>Mossby lets you create a plain-JSON backup through the operating system’s save sheet and restore a file you explicitly select. You control the destination. If you choose a cloud-storage provider or another third-party location, that provider handles the file under its own terms and privacy policy.</p>
-<p>The backup contains garden structure, schedules, care history, custom plants and catalog preferences. <strong>Plant photos are excluded</strong>, as are device-specific photo paths and App preferences. Mossby does not automatically upload or read backup files.</p>
+  <h2>3. Information collected or shared</h2>
+  <p>The App includes <strong>no</strong> advertising, crash-reporting, account, social, or purchase SDK. It includes one optional measurement SDK, described in section 4.</p>
+  <p>We never collect or receive your plant, pot or zone names, your notes, your photos, the greeting name you enter, your feedback text, file paths, or the contents of a backup. There is no code path that can send them, and none of them appears in the fixed list of values the App is able to transmit.</p>
+  <p>We do not sell personal data, and we do not share it with anyone other than Google in its role as our processor, described in section 4.</p>
+  <p>If a future version adds a networked service, advertising, accounts, or purchases, we will update this policy and the relevant store disclosures before distributing that version.</p>
 
-<h2>3. Information collected or shared</h2>
-<p>The App includes <strong>no</strong> advertising, crash-reporting, account, social or purchase SDK. It includes one optional measurement SDK, described in section 4.</p>
-<p>We never collect or receive your plant, pot or zone names, notes, photos, greeting name, feedback text, file paths or backup contents. The fixed Analytics allowlist cannot carry them.</p>
-<p>If a future version adds a networked service, advertising, accounts or purchases, we will update this policy and the relevant store disclosures before distributing that version.</p>
+  <h2>4. Optional usage measurement</h2>
+  <p>Two people build Mossby. To know which parts of the App work and where it fails, the App can send pseudonymous usage events using <strong>Google Analytics for Firebase</strong>, provided by Google LLC as our processor. Google processes them on our behalf and under our instructions, under Google’s data processing terms.</p>
 
-<h2>4. Optional usage measurement</h2>
-<p>To understand which parts of Mossby work and where fixed App interactions fail, the App can send pseudonymous usage events using <strong>Google Analytics for Firebase</strong>, provided by Google LLC as our processor.</p>
+  <h3>Where it starts, and how to change it</h3>
+  <p><strong>Measurement is off when you install the App, everywhere in the world.</strong> It starts only after you switch on <strong>Help improve Mossby</strong> in <strong>You → Privacy</strong> or accept it on the notice described below. Our legal basis is your consent (GDPR Art. 6(1)(a) where the GDPR applies), and nothing is collected until you give it. You can withdraw your consent at any time with the same switch, as easily as you gave it. Withdrawing does not affect the lawfulness of what was collected before.</p>
+  <p>Earlier versions of the App turned measurement on by default outside the EEA, the UK and Switzerland. That is no longer the case anywhere.</p>
+  <p>Once you have set up the App and cared for a plant, it shows you a <strong>notice</strong> that names Google Analytics for Firebase, says what the events contain, and lets you decide on the spot. It is a question with two equally weighted answers and no pre-selected reply. Closing it without answering changes nothing — measurement stays off — and it does not reappear.</p>
+  <p>If you answer <strong>Not now</strong> to that question, the App asks <strong>once more, six months later</strong>, in the same form. Whatever you do with that second ask — either answer, or closing it — is final, and the App does not ask again. Choosing a setting in <strong>You → Privacy</strong> before then cancels the second ask, and that switch stays available whatever you answered.</p>
+  <p>The switch in <strong>You → Privacy</strong> always shows the state collection is actually in, not the state you have chosen — so it can never read “off” while the App is collecting. Switching it off stops collection immediately, and tells the SDK to discard the random installation identifier it holds on your device, so a later opt-in cannot be linked to the earlier one.</p>
+  <p>The switch and the notice are the only two ways to enable measurement. The App does not ask during setup, and it has no advertising consent banner.</p>
 
-<h3>Where it starts, and how to change it</h3>
-<p>Which state the App installs in depends on where your device is:</p>
-<ul>
-  <li><strong>In the EEA, the UK and Switzerland, measurement is off.</strong> It starts only after you switch on <strong>Help improve Mossby</strong> in <strong>You → Privacy</strong> or accept it on the notice below. Consent is our legal basis there, and nothing is collected until you give it.</li>
-  <li><strong>Everywhere else it is on when you install the App</strong>, and you can switch it off at any time in the same place. Our legal basis there is our legitimate interest in knowing which parts of the App work.</li>
-</ul>
-<p>The App decides which of the two applies from your device’s region settings and time zone. That determination is never sent anywhere, and a device it cannot place with confidence is treated as being in the first group — off.</p>
-<p>Once you have set up the App and cared for a plant, it shows a <strong>one-time notice</strong> naming what is collected and letting you change the setting on the spot. Where consent is required the notice is a question with two equally weighted answers and no pre-selected reply; elsewhere it says measurement is on and offers to turn it off. Closing it without answering changes nothing and it does not return.</p>
-<p>The switch in <strong>You → Privacy</strong> always shows the state collection is actually in, so it can never read “off” while the App is collecting. Switching it off stops collection and tells the SDK to discard the random App-instance ID held on your device, so a later opt-in starts as a new App instance.</p>
-<p>There is no other way to enable it. Mossby does not ask during setup and has no advertising consent banner.</p>
+  <h3>What Analytics can collect</h3>
+  <p>These are the answers Mossby gives in Google Play’s Data safety section:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Google Play data type</th><th scope="col">What it means in Mossby</th><th scope="col">Purpose and choice</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>App activity → App interactions</td><td>Fixed events such as screen opens, care actions, setup steps, reminder outcomes, backup or restore outcomes, feedback entry points, and bounded failure categories. No free text, crash log or stack trace.</td><td>Analytics; optional; not shared.</td></tr>
+        <tr><td>Device or other IDs</td><td>A random App-instance ID that identifies this installation for Analytics. It is not an account ID, advertising ID, Android device ID or cross-app ID.</td><td>Analytics; optional; not shared.</td></tr>
+        <tr><td>Location → Approximate location</td><td>Google derives coarse geography from the IP address used for an upload. Mossby never asks for a location permission and never sends GPS or other location coordinates. Google Analytics does not log or store the IP address.</td><td>Analytics; optional; not shared.</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<h3>What Analytics can collect</h3>
-<table>
-  <thead><tr><th>Google Play data type</th><th>What it means in Mossby</th><th>Purpose and choice</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><strong>App activity → App interactions</strong></td>
-      <td>Fixed events such as screen opens, care actions, setup steps, reminder outcomes, backup or restore outcomes, feedback entry points, and bounded failure categories. No free text, crash log or stack trace.</td>
-      <td>Analytics; optional; not shared.</td>
-    </tr>
-    <tr>
-      <td><strong>Device or other IDs</strong></td>
-      <td>A random App-instance ID that identifies this installation for Analytics. It is not an account ID, Advertising ID, Android device ID or cross-App ID.</td>
-      <td>Analytics; optional; not shared.</td>
-    </tr>
-    <tr>
-      <td><strong>Location → Approximate location</strong></td>
-      <td>Google derives coarse geography from the masked IP address used for an Analytics upload. Mossby never asks for location permission and never sends GPS or other location coordinates. Google Analytics does not log or store the IP address.</td>
-      <td>Analytics; optional; not shared.</td>
-    </tr>
-  </tbody>
-</table>
-<p>Google also attaches coarse technical context, such as device model, operating-system version, App version and language. Events are encrypted in transit. Google Signals, Ads linking and advertising personalization are not used.</p>
+  <h3>What can be sent</h3>
+  <p>Only events from a fixed, published list, with values drawn from fixed lists. The App is technically incapable of sending anything else: values that are not in those lists are discarded before they reach the SDK. In plain terms, an event can say things like:</p>
+  <ul>
+    <li>which of the App’s screens was opened (from a list of nine);</li>
+    <li>that a plant was watered, snoozed or skipped, whether it was on time or overdue, and whether it was done from the Today list or a whole zone at once;</li>
+    <li>that a plant was added, and which of the App’s built-in species it was — a species <strong>you</strong> created is reported only as “custom”, never by its name;</li>
+    <li>roughly how big your garden is, as a range: 1–5, 6–25 or over 25, never an exact number;</li>
+    <li>how long after installing the App something happened, as a range;</li>
+    <li>whether the reminder schedule was written successfully, and roughly how many days ahead it reaches;</li>
+    <li>whether a backup or restore succeeded, was cancelled, or failed;</li>
+    <li>that the feedback screen was opened, and where it was opened from &mdash; the Feedback &amp; about screen itself, the photo-symptom research card on it, or the last page of first-run setup;</li>
+    <li>that a feedback report was copied, which of the four categories it used, and which of those three places it was begun from;</li>
+    <li>that a step of the setup flow was completed;</li>
+    <li>that something failed, as one of a short list of subsystem names and failure categories.</li>
+  </ul>
 
-<h3>What Analytics can never collect from Mossby</h3>
-<p>Plant, pot or zone names; notes; photos or anything derived from them; the greeting name; feedback message text; error messages, crash logs, stack traces or file paths; exact garden counts; purchase history; account information; the Advertising ID; or the Android device ID (SSAID). The Advertising ID and ad-attribution permissions are removed from the App and those identifiers are disabled in configuration.</p>
+  <h3>What can never be sent</h3>
+  <p>Plant, pot or zone names. Notes. Photos or anything derived from them. The greeting name. Feedback message text. Error messages, stack traces or file paths. Exact counts of anything in your garden. Your advertising ID — the App removes that permission from its manifest and disables the identifier in configuration. Your Android device ID (SSAID) — also disabled. Precise or coarse location coordinates: the App never asks for a location permission and never sends GPS or other location coordinates.</p>
+  <p>Google, as the processor, assigns a random App-instance ID and additionally records coarse technical context for a measurement event, such as device model, operating-system version, App version, language, and approximate location derived from the IP address used for the upload. Google Analytics does not log or store the IP address. The App-instance ID identifies this installation for Analytics; it is not an account ID, advertising ID, Android device ID, or cross-app ID. Events are encrypted in transit. Mossby does not use Google signals, Google Ads linking or advertising personalization.</p>
+  <p>Google describes what it does with information from apps that use its services at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</p>
 
-<h3>Stopping collection and deletion</h3>
-<p>Switching measurement off stops future collection and discards the App-instance ID held on the device. It does not identify or retroactively isolate earlier aggregated events in Google Analytics. Because Mossby has no account and we cannot map an App-instance ID to a person, we cannot look up past events by your name or email.</p>
+  <h3>Deletion</h3>
+  <p>The identifier is random, held on your device, and is discarded when you switch measurement off — which is the deletion route we can actually offer, and we prefer saying that to promising a lookup we cannot perform. Because we never receive anything that identifies you, we cannot find “your” past events to delete them individually. They are deleted automatically at the end of the retention period in section 8. If you want no further data collected, switch the setting off; nothing more is sent.</p>
 
-<h2>5. In-App feedback</h2>
-<p>The <strong>Feedback &amp; about</strong> screen does not transmit anything. It places the text you review on the device clipboard; nothing leaves the device unless you paste it into your own email App and send it yourself.</p>
-<p>An optional technical block, off by default, can add App and operating-system versions, displayed language, theme, a garden-size range, reminder and notification-permission state, and current-session error counts with fixed source labels. It never adds names, notes, photos, greeting text, error messages or file paths.</p>
-<p>A card on that screen asks about possible future photo-symptom research. <strong>That feature does not exist.</strong> The card does not inspect or upload a photo and does not register you for anything; it only prepares editable feedback text on the same screen.</p>
+  <h2>5. In-app feedback</h2>
+  <p>The App has a <strong>Feedback &amp; about</strong> screen under <strong>You</strong>. It does not transmit anything. You choose a category, write a message, and the App places that text on your device clipboard so that you can paste it into your own email app and send it to us if you want to. Nothing is sent unless you send it yourself.</p>
+  <p>An optional switch, <strong>off by default</strong>, adds a short technical block to that text: app version and build, operating system and version, the language the App is displaying, light or dark theme, how many plants you have as a range (for example “6-25”, never an exact count), whether reminders are enabled and whether the notification permission is granted, and how many errors the App recorded in the current session together with their internal source labels (for example “storage”). It never adds your plant, pot or zone names, your notes, your photos, your greeting name, error message text, or file paths.</p>
+  <p>Before you copy anything, the screen can show you the finished text in full. What you see there is exactly what is placed on the clipboard.</p>
+  <p>If you then email us, we receive whatever you chose to send, and we keep it only for as long as we need it to answer you or fix the problem.</p>
+  <p>At the bottom of the same screen there is a card about possible future features that would look at photos of a plant, and the last page of first-run setup describes the same two ideas. <strong>Those features do not exist in this App.</strong> The App does not read, analyse or upload photos for any such purpose, neither place signs you up for anything, and neither gives a release date. Both do exactly one thing: they open the message field with an editable prompt so that you can tell us how you would use it. As with every other message on that screen, nothing leaves your device unless you copy the text and email it yourself.</p>
 
-<h2>6. Device permissions and system features</h2>
-<ul>
-  <li><strong>Photos / media picker</strong> — used only when you choose a plant photo from your gallery. The operating system picker controls what you make available.</li>
-  <li><strong>Camera</strong> — the photo chooser also offers <strong>Take a photo</strong>. That hands off to your device’s camera app; Mossby holds no camera permission and receives only the picture you keep, which is copied into App-private storage like any other plant photo.</li>
-  <li><strong>Notifications</strong> — used for care reminders you enable. Scheduling occurs on the device.</li>
-  <li><strong>Vibration</strong> — used only so a care reminder can vibrate when your device settings allow it.</li>
-  <li><strong>Restart completion</strong> — used to restore enabled local reminder schedules after Android restarts.</li>
-  <li><strong>File picker / save sheet</strong> — used only when you start backup export or restore.</li>
-  <li><strong>Internet / network state</strong> — used only by the optional measurement in section 4. Core care, reminders, catalog, advisor, backup and restore work offline.</li>
-</ul>
-<p>Mossby holds no camera permission of its own, and does not request contacts, precise or approximate location, microphone, broad storage access, exact alarms, the Advertising ID or an in-App account.</p>
+  <h2>6. Device permissions and system features</h2>
+  <ul>
+    <li><strong>Photos / media picker</strong> — used only when you choose a plant photo from your gallery. The operating system picker controls what you make available to the App.</li>
+    <li><strong>Camera</strong> — the photo chooser also offers <strong>Take a photo</strong>. That hands off to your device’s camera app; Mossby holds no camera permission and receives only the picture you keep, which is then copied into App-private storage like any other plant photo.</li>
+    <li><strong>Notifications</strong> — used to deliver care reminders you enable. Reminder scheduling occurs on the device and can be disabled in the App or system settings.</li>
+    <li><strong>Vibration</strong> — used only so a care reminder can vibrate when your device settings allow it.</li>
+    <li><strong>Restart completion</strong> — on Android, used to restore enabled local reminder schedules after a device restart.</li>
+    <li><strong>File picker / save sheet</strong> — used only when you start a backup export or restore.</li>
+    <li><strong>Internet / network state</strong> — requested by the measurement component described in section 4. Nothing else in Mossby uses the network: the care routine, reminders, catalog, advisor, backup and restore all work with the radio off. <strong>If you never switch measurement on, the App makes no network request.</strong> If you do, uploading measurement events is the only reason it uses the network, and switching it back off stops collection.</li>
+    <li><strong>Opening this policy</strong> — the <strong>Privacy policy</strong> row in <strong>You → Privacy</strong> hands this page’s address to your browser. The browser, not Mossby, loads the page, and Mossby sends nothing with it.</li>
+  </ul>
+  <p>Mossby does not require access to your contacts, precise or coarse location, microphone, broad storage, exact alarms, or an in-app account, and it holds no camera permission of its own. It explicitly <strong>removes</strong> the advertising-ID and ad-attribution permissions that the measurement component would otherwise add, so no advertising identifier is requested or available to it.</p>
 
-<h2>7. Android backup behavior</h2>
-<p>Mossby opts its App data out of Android automatic cloud backup and device-to-device transfer. A manual backup is created only when you choose the backup action and select a destination.</p>
+  <h2>7. Android backup behavior</h2>
+  <p>Mossby explicitly opts its App data out of Android automatic cloud backup and device-to-device transfer. This reduces the chance that private local garden data is copied without using Mossby’s user-controlled export flow. A backup is created only when you choose the backup action and select a destination.</p>
 
-<h2>8. Data retention and deletion</h2>
-<p>Local data remains until you delete it in the App, clear App storage or uninstall the App. Copies you manually exported remain wherever you saved them and must be deleted there by you.</p>
-<p>If you enabled measurement, Analytics events are retained for the period configured for the Nyxelium Analytics property and are then deleted automatically. Switching the setting off stops future collection and resets the device’s App-instance ID as described in section 4.</p>
+  <h2>8. Data retention and deletion</h2>
+  <p>Local data remains until you delete it in the App, clear App storage, or uninstall the App. Because we do not receive the data, we cannot delete or restore it remotely. Copies that you manually exported remain wherever you saved them and must be deleted there by you.</p>
+  <p>Measurement events, if any were collected, are kept by Google Analytics for <strong>2 months</strong> — the shortest retention period Google Analytics offers — and are then deleted automatically. Google Analytics keeps aggregated statistics built from those events, such as how many times a screen was opened in a week, in its standard reports; those totals are not linked to an individual App-instance ID. See section 4 for what stopping collection does.</p>
 
-<h2>9. Security</h2>
-<p>Mossby relies on Android’s App sandbox for local data. Imported backups are treated as untrusted and checked for size, structure, version and collection limits before restoration. Analytics uploads use TLS and the App disallows cleartext network traffic.</p>
+  <h2>9. International transfers</h2>
+  <p>Google may process measurement events on servers in the United States and in other countries where Google or its sub-processors operate. For personal data from the EEA, the UK and Switzerland, Google relies on the <strong>EU-U.S. Data Privacy Framework</strong>, the <strong>UK Extension</strong> to it and the <strong>Swiss-U.S. Data Privacy Framework</strong>, under which Google LLC is certified. Where a framework does not apply, Google relies on the <strong>standard contractual clauses</strong> approved by the European Commission (and their UK and Swiss equivalents), as set out in Google’s data processing terms. Google describes these safeguards at <a href="https://business.safety.google/adsdatatransfers/">Information about international data transfers</a>.</p>
 
-<h2>10. Children’s privacy</h2>
-<p>Mossby is a general-audience utility and is <strong>not directed to children under 13</strong> or the equivalent minimum age in a user’s country. The App has no account and does not collect garden content, names, notes, photos or contact details. Optional pseudonymous measurement can be switched off at any time, and is off by default wherever prior consent is required.</p>
+  <h2>10. Security</h2>
+  <p>Mossby relies on the operating system’s App sandbox for local data. Imported backup files are treated as untrusted: their size, structure, version, and collection limits are checked before restoration. Measurement uploads use TLS, and the App does not allow unencrypted (cleartext) network traffic. No storage system is perfectly secure, so protect access to your device and any backup destination you choose.</p>
 
-<h2>11. Your privacy rights</h2>
-<p>Depending on where you live, you may have rights concerning personal data. You control local garden content in the App and through Android settings. You control measurement through <strong>You → Privacy</strong>; withdrawing consent stops collection immediately. Optional Analytics carries no account, name, contact detail, advertising identifier or free text, but it does use a random App-instance ID that we cannot map to a person or account.</p>
-<p>For a privacy question, or a request concerning information you separately sent to Nyxelium, contact us below.</p>
+  <h2>11. Children’s privacy</h2>
+  <p>Mossby is a general-audience utility and is not directed to children under 13 or the equivalent minimum age in a user’s country. The App has no account and does not collect garden content, names, notes, photos, or contact details. The optional pseudonymous measurement described in section 4 can be switched off at any time, and is off by default wherever prior consent is required. If you believe we have received personal data outside the App, contact us.</p>
 
-<h2>12. International processing</h2>
-<p>Google may process Analytics data in countries other than yours. Google states that most Firebase services use global infrastructure and provides contractual and legal safeguards where required. See the linked Google and Firebase privacy information.</p>
+  <h2>12. Your privacy rights</h2>
+  <p>Depending on where you live, you have rights over personal data about you. Under the GDPR and the UK GDPR these are the rights to:</p>
+  <ul>
+    <li><strong>access</strong> the personal data we hold about you, and receive a copy;</li>
+    <li>have it <strong>corrected</strong> if it is wrong;</li>
+    <li>have it <strong>erased</strong>;</li>
+    <li><strong>restrict</strong> how it is processed;</li>
+    <li><strong>data portability</strong>, where processing is based on your consent;</li>
+    <li><strong>object</strong> to processing based on a legitimate interest, if we ever rely on one;</li>
+    <li><strong>withdraw your consent</strong> at any time, where processing is based on consent, without affecting what was lawfully collected before;</li>
+    <li><strong>lodge a complaint with a supervisory authority</strong>, in particular in the country where you live or work or where you believe your rights were infringed. You do not have to contact us first.</li>
+  </ul>
+  <p>Mossby’s measurement runs on your consent alone, not on a legitimate interest, so as things stand the <strong>right to object</strong> (GDPR Art. 21) has no legitimate-interest processing here to attach to. Withdrawing your consent has the same effect, takes effect immediately, and needs no reason. If a future version ever relies on a legitimate interest, we will say so in this policy and bring the right to object to your attention separately, as Art. 21(4) requires.</p>
+  <p>For measurement, the switch in <strong>You → Privacy</strong> is the fastest way to use these rights: it withdraws consent or objects, immediately, and discards the App-instance ID. Measurement carries no account, name, contact detail, advertising identifier or free text, so we cannot look up events by your name or email address, and after the ID has been discarded nobody can link past events to your device. You control the App’s local content through the App and your device settings.</p>
+  <p>For any other request, or a question about information you separately sent to Nyxelium, contact us at the address below. We will answer within one month, as the GDPR requires.</p>
 
-<h2>13. Changes to this policy</h2>
-<p>We may update this policy when the App changes. We will revise the “Last updated” date and provide any notice required by law or store rules.</p>
+  <h2>13. Changes to this policy</h2>
+  <p>We may update this policy when the App changes. We will revise the “Last updated” date and provide any notice required by applicable law or store rules.</p>
 
-<h2>14. Contact us</h2>
-<p>If you have questions or requests regarding this policy or your data:</p>
-<p>
-  <strong>Nyxelium</strong><br>
-  Email: <a href="mailto:kowalski.dev07@gmail.com">kowalski.dev07@gmail.com</a>
-</p>
+  <h2>14. Contact us</h2>
+  <p><strong>Nyxelium</strong> is responsible for the processing described in this policy (the “controller”).</p>
+  <p>Email: <a href="mailto:kowalski.dev07@gmail.com">kowalski.dev07@gmail.com</a></p>
 
-<footer>
-  <p><a href="index.html">Nyxelium home</a> · <a href="guides.html">Plant-care guides</a></p>
-  <p>Third-party information referenced:
-  <a href="https://policies.google.com/privacy">Google Privacy Policy</a> ·
-  <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a> ·
-  <a href="https://support.google.com/analytics/answer/11582702">Google Analytics for Firebase Data Safety guidance</a>.</p>
-  <p>© 2026 Nyxelium. Mossby and the Mossby logo are trademarks of Nyxelium.</p>
-</footer>
+  <h2>Google’s privacy information</h2>
+  <ul>
+    <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a></li>
+    <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+    <li><a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></li>
+    <li><a href="https://business.safety.google/adsdatatransfers/">Information about international data transfers</a></li>
+    <li><a href="https://support.google.com/analytics/answer/11582702">Google Analytics for Firebase: Google Play Data safety guidance</a></li>
+  </ul>
 
-</div>
+  <footer>
+    <p><a href="index.html">Nyxelium home</a> · <a href="guides.html">Plant-care guides</a></p>
+    <p>© 2026 Nyxelium. Mossby and the Mossby logo are trademarks of Nyxelium.</p>
+  </footer>
+</main>
 </body>
 </html>

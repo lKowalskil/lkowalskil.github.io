@@ -2,7 +2,7 @@
 
 > An independent one-person studio building offline-first Android apps that need no account, and writing practical guides from the problems behind them. Built by Yehor Kovalchuk with Flutter.
 
-Every app works without a connection for its core job, stores what you create on the device, and requires no sign-up. Three apps are live on Google Play; three are in development. The guides on this site are written by the person who builds the apps, and each one is checked against the current build.
+Every app works without a connection for its core job, stores what you create on the device, and requires no sign-up. Four apps are live on Google Play; three are in development. The guides cover practical app workflows. Product features are checked against public app listings and supporting documentation; worked examples are illustrative.
 
 The site carries two kinds of writing. App guides answer questions about the apps and the problems behind them. Workshop notes cover the tools around the work — graphics cards, Windows, backups, local AI, developer setup and Android devices — and have no product at the end of them.
 
@@ -11,9 +11,37 @@ The site carries two kinds of writing. App guides answer questions about the app
 - [Chrono — Time Tracker](https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker): Offline time tracker and Pomodoro focus timer for Android. Categories, tags, analytics, CSV and calendar export, home-screen widget, 11 languages. No account. Live on Google Play.
 - [Pocket Cult: Idle Dungeon](https://lkowalskil.github.io/pocket-cult.html): Offline idle dungeon-keeper game. 15 buildings, 10 minions, full offline progression, prestige loop, rewarded ads only — no forced ads or energy timers. Live on Google Play.
 - [Mossby: Plant Care & Watering](https://play.google.com/store/apps/details?id=com.nyxelium.mossby): Plant care tracker with watering reminders, light-aware placement warnings, same-pot pairing checks, zones and pots, five care task types and care history. Works offline, no account. Live on Google Play.
+- [EchoNote](https://play.google.com/store/apps/details?id=com.nyxelium.echonote): Audio-file transcription with local processing, selectable models, searchable history, copy and share. Prepare the model and audio for offline use. Live on Google Play.
 - Nuzzle — Pet Care: Offline feeding, medication, grooming and vet reminders with a per-pet health timeline. In development.
 - Hexbrew: Idle Alchemy Witch: A cozy-gothic offline idle apothecary. In development.
 - Signet: Local-first batch photo watermarking. Nothing is uploaded. In development.
+
+<!-- APP GUIDE DIRECTORY START -->
+## Practical app workflows
+
+- [Offline Audio to Text on Android with EchoNote](https://lkowalskil.github.io/offline-audio-to-text-android.html): Turn an audio file into text on Android with local processing. Prepare your model and recording, test offline access, then review the transcript in EchoNote.
+- [Transcribe MP3 and M4A Files on Android](https://lkowalskil.github.io/transcribe-mp3-m4a-android.html): Prepare MP3 or M4A audio for transcription on Android. Check local availability, file access and playback before using EchoNote to create a text draft.
+- [Check an AI Transcript Against the Audio](https://lkowalskil.github.io/check-ai-transcript-accuracy.html): Review an AI transcript without trusting fluent mistakes. Check names, numbers, negation and unclear speech, then copy or share your reviewed EchoNote result.
+- [Choose an Offline Transcription Model on Android](https://lkowalskil.github.io/choose-offline-transcription-model-android.html): Compare local transcription models using the same audio sample. Check processing time, usable text and phone resources before choosing a model in EchoNote.
+- [How to Do a Seven-Day Time Audit](https://lkowalskil.github.io/how-to-do-a-time-audit.html): Find where your week goes with a seven-day time audit: choose categories, record real sessions, spot gaps and make one useful change with Chrono on Android.
+- [Export Time Tracking to CSV on Android](https://lkowalskil.github.io/export-time-tracking-csv-android.html): Turn Android time entries into a usable spreadsheet. Check CSV durations, totals and duplicates, with a worked example and a Chrono export workflow.
+- [Pomodoro vs Stopwatch: Which Timer Fits?](https://lkowalskil.github.io/pomodoro-vs-stopwatch-timer.html): Choose between Pomodoro intervals and an open stopwatch for study or work. Compare interruptions, session goals and a practical trial with Chrono on Android.
+- [Time Blocking vs Time Tracking](https://lkowalskil.github.io/time-blocking-vs-time-tracking.html): Time blocking plans your day; time tracking records it. Learn how to combine them, compare planned and actual work, and keep a practical Android time log.
+- [Estimate Task Duration from Real Time Logs](https://lkowalskil.github.io/estimate-task-duration-with-time-tracking.html): Use previous time entries to make better task estimates. Separate active work from waiting, compare similar tasks and build a realistic range with Chrono.
+- [Track Reading Time on Android](https://lkowalskil.github.io/track-reading-time-android.html): Keep a simple reading-time log on Android without counting pages as progress. Set up activities, use a timer and review a sustainable reading routine in Chrono.
+- [A Weekly Time Review You Can Finish](https://lkowalskil.github.io/weekly-time-review.html): Review a week of tracked time without building a reporting chore. Check missing entries, compare priorities and choose one change using Chrono on Android.
+- [Keep a Plant Journal with Photos and Care History](https://lkowalskil.github.io/plant-journal-photos-care-history.html): Create a useful plant journal with consistent photos, clear plant names and a record of care. See how Mossby keeps your plant collection organized on Android.
+- [Organize Houseplants by Room and Pot](https://lkowalskil.github.io/organize-houseplants-by-room.html): Organize a growing houseplant collection by room, real growing spot and pot. Build a naming system and use Mossby zones to make daily care easier to find.
+- [Keep a Repotting Log for Your Houseplants](https://lkowalskil.github.io/plant-repotting-log.html): Record repotting dates, pot changes and follow-up observations without turning reminders into automatic instructions. Build a useful plant-care log with Mossby.
+- [Track Houseplant Fertilizing Without Guesswork](https://lkowalskil.github.io/plant-fertilizing-log.html): Keep feeding dates separate from watering, record the product you used and avoid duplicate treatments. Use Mossby care tasks alongside species-specific advice.
+- [A Plant-Care Checklist Before Vacation](https://lkowalskil.github.io/plant-care-vacation-checklist.html): Prepare a practical plant-sitter handoff: clear pot labels, recent care, check instructions and a return review. Use Mossby to organize the records before leaving.
+- [Can Two Houseplants Share One Pot?](https://lkowalskil.github.io/plants-sharing-a-pot-checklist.html): Check water, light, growing medium and space before combining houseplants in one pot. Learn what a pairing warning can help with and when separate pots are simpler.
+- [A Houseplant-Care Checklist for Beginners](https://lkowalskil.github.io/beginner-houseplant-care-checklist.html): Start a manageable houseplant routine: identify each plant, check its location, record completed care and review reminders. Organize the essentials in Mossby.
+- [Pocket Cult Beginner’s Guide: Your First Run](https://lkowalskil.github.io/pocket-cult-beginners-guide.html): Start Pocket Cult with a clear plan: learn the resource loop, compare minion upkeep, prepare for raids and understand ascension before resetting your dungeon.
+- [When Should You Prestige in an Idle Game?](https://lkowalskil.github.io/when-to-prestige-idle-game.html): Decide whether an idle-game reset is worth it by comparing permanent rewards, recovery time and your next goal. Apply the checklist to Pocket Cult ascension.
+- [Compare Idle-Game Upgrades by Payback Time](https://lkowalskil.github.io/idle-game-upgrade-efficiency.html): Learn a simple idle-game upgrade calculation: cost divided by added income. Work through an example, account for upkeep and apply it to Pocket Cult decisions.
+- [Idle vs Clicker vs Tycoon Games on Android](https://lkowalskil.github.io/idle-vs-clicker-vs-tycoon-games.html): Understand the difference between idle, clicker and tycoon games before installing. Compare attention, automation and management, and see where Pocket Cult fits.
+<!-- APP GUIDE DIRECTORY END -->
 
 ## Comparisons
 
@@ -80,7 +108,7 @@ The site carries two kinds of writing. App guides answer questions about the app
 ## About and legal
 
 - [About Nyxelium](https://lkowalskil.github.io/about.html): Who builds the apps, how the guides are written, and the six requirements checked before every release.
-- [Privacy policies](https://lkowalskil.github.io/privacy-policy.html): One page linking the policy for all six apps.
+- [Privacy policies](https://lkowalskil.github.io/privacy-policy.html): One page linking the policy for all seven apps.
 - [All guides](https://lkowalskil.github.io/guides.html): The full guide and comparison library.
 
 ## Notes for citation

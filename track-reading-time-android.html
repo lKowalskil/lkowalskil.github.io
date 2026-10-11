@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Keep a simple reading-time log on Android without counting pages as progress. Set up activities, use a timer and review a sustainable reading routine in Chrono.">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; upgrade-insecure-requests">
+    <meta name="theme-color" content="#101318">
+    <title>Track Reading Time on Android · Nyxelium</title>
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Track Reading Time on Android">
+    <meta property="og:description" content="Keep a simple reading-time log on Android without counting pages as progress. Set up activities, use a timer and review a sustainable reading routine in Chrono.">
+    <meta property="og:url" content="https://lkowalskil.github.io/track-reading-time-android.html">
+    <meta property="og:site_name" content="Nyxelium">
+    <meta property="og:image" content="https://lkowalskil.github.io/assets/img/chrono/feature-graphic.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="Chrono for Android">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Track Reading Time on Android">
+    <meta name="twitter:description" content="Keep a simple reading-time log on Android without counting pages as progress. Set up activities, use a timer and review a sustainable reading routine in Chrono.">
+    <meta name="twitter:image" content="https://lkowalskil.github.io/assets/img/chrono/feature-graphic.png">
+    <meta name="twitter:image:alt" content="Chrono for Android">
+    <link rel="canonical" href="https://lkowalskil.github.io/track-reading-time-android.html">
+
+    <link rel="icon" type="image/png" href="assets/img/chrono-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/guides.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "Track Reading Time on Android",
+          "description": "Keep a simple reading-time log on Android without counting pages as progress. Set up activities, use a timer and review a sustainable reading routine in Chrono.",
+          "datePublished": "2026-10-11",
+          "dateModified": "2026-10-11",
+          "mainEntityOfPage": "https://lkowalskil.github.io/track-reading-time-android.html",
+          "image": "https://lkowalskil.github.io/assets/img/chrono/feature-graphic.png",
+          "keywords": "Track Reading Time on Android",
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "People tracking personal work and study time"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "Nyxelium",
+            "url": "https://lkowalskil.github.io/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Nyxelium",
+            "url": "https://lkowalskil.github.io/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I track a paper book with an Android timer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Start the timer on your phone, put it aside and stop it when you finish reading. No digital copy of the book is required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Chrono count pages automatically?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No automatic page-counting feature is assumed here. The workflow tracks time and uses optional notes for your own context."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nyxelium",
+              "item": "https://lkowalskil.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guides",
+              "item": "https://lkowalskil.github.io/guides.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Track Reading Time on Android",
+              "item": "https://lkowalskil.github.io/track-reading-time-android.html"
+            }
+          ]
+        },
+        {
+          "@type": "MobileApplication",
+          "name": "Chrono",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "BusinessApplication",
+          "installUrl": "https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker",
+          "url": "https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker",
+          "image": "https://lkowalskil.github.io/assets/img/chrono-icon.png",
+          "description": "Offline Pomodoro timer and time tracker for Android.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body class="guide-page">
+    <a class="skip-link" href="#article">Skip to the guide</a>
+    <header class="site-header">
+        <a class="header-brand" href="index.html"><span class="mark" aria-hidden="true"></span>NYXELIUM</a>
+        <a class="header-back" href="guides.html">← ALL GUIDES</a>
+        <nav class="header-nav" aria-label="Primary">
+            <a href="index.html#apps">Apps</a>
+            <a href="guides.html">Guides</a>
+        </nav>
+        <a class="header-cta" href="https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Dtrack-reading-time-android%26utm_content%3Dheader" target="_blank" rel="noopener">Get Chrono <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main>
+        <section class="guide-hero">
+            <div class="guide-hero-copy">
+                <p class="guide-kicker">PRACTICAL GUIDE · TIME & FOCUS</p>
+                <h1 class="guide-title">Track Reading Time on Android</h1>
+                <p class="guide-deck">Use one reading activity, start a timer when you begin, and stop when you put the book down. Add the book or chapter as a short note if it helps your next session.</p>
+            </div>
+            <aside class="guide-hero-aside" aria-label="Featured app">
+                <div class="guide-product">
+                    <img src="assets/img/chrono-icon.webp" width="256" height="256" alt="Chrono app icon" decoding="async">
+                    <div>
+                        <span class="guide-label">FEATURED TOOL</span>
+                        <strong>Chrono</strong>
+                        <p>Offline Pomodoro timer and time tracker for Android.</p>
+                    </div>
+                </div>
+                <ul class="guide-facts">
+                    <li>NO ACCOUNT REQUIRED</li>
+                    <li>POMODORO + OPEN TIMER</li>
+                    <li>CSV & CALENDAR EXPORT</li>
+                    <li>LOCAL TIME HISTORY</li>
+                </ul>
+            </aside>
+        </section>
+
+        <div id="article" class="article-shell">
+            <aside class="article-rail" aria-label="On this page">
+                <div class="article-rail-inner">
+                    <p class="guide-label">ON THIS PAGE</p>
+                    <nav>
+                        <a href="#choose-the-record">Choose what the log is meant to improve.</a>
+                        <a href="#small-workflow">Use a repeatable start and finish.</a>
+                        <a href="#review-a-week">Look for a routine you can repeat.</a>
+                        <a href="#chrono-fit">Use Chrono for time, not a book database.</a>
+                        <a href="#answers">Quick answers</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <article class="article-body">
+                <p class="guide-meta">By <a href="about.html">Nyxelium</a>, maker of Chrono · Updated <time datetime="2026-10-11">2026-10-11</time></p>
+                <section id="choose-the-record" class="article-section">
+                    <p class="guide-label">CHOOSE THE RECORD</p>
+                    <h2>Choose what the log is meant to improve.</h2>
+<p>A reading log can help you protect a quiet habit, compare study allocations or remember where you stopped. Choose one main purpose. Timing every paragraph and tracking every page can create enough work to discourage the reading itself.</p><p>For a personal habit, start with duration and a book title. For study, add a short outcome such as “summarized chapter three.” Do not compare a dense technical chapter with an easy novel using pages per hour alone. Different kinds of reading require different attention, and speed is not the same as understanding.</p>
+
+                </section>
+
+                <section id="small-workflow" class="article-section">
+                    <p class="guide-label">SMALL WORKFLOW</p>
+                    <h2>Use a repeatable start and finish.</h2>
+<ol><li>Choose the text before starting the timer.</li><li>Start one reading activity and put the phone aside.</li><li>Stop when you stop reading, including a switch to unrelated browsing.</li><li>Add a short restart note if you need one.</li></ol><p>An open timer suits a chapter whose length is uncertain. A short countdown suits a session you are reluctant to begin. If you listen to an audiobook while traveling, decide whether your audit treats that as reading or travel; counting the same minutes in two exclusive categories distorts a whole-day total.</p>
+                    <div class="note"><p>Keep a simple reading activity in Chrono and see when your reading sessions actually happen. <a href="https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Dtrack-reading-time-android%26utm_content%3Dworkflow" target="_blank" rel="noopener">Get Chrono on Google Play →</a></p></div>
+                </section>
+
+                <section id="review-a-week" class="article-section">
+                    <p class="guide-label">REVIEW A WEEK</p>
+                    <h2>Look for a routine you can repeat.</h2>
+<p>Suppose you record 15, 20, 10 and 25 minutes across four days. The total is 70 minutes. That can be a useful week even if you read on fewer than seven days. Ask which location and time made the session easy to begin.</p><p>Try one change the following week: leave the book beside a chair, choose the next chapter in advance, or reserve a short slot before another established activity. A duration target is a planning aid. It should not make you continue when tired just to preserve a number.</p>
+
+                </section>
+
+                <section id="chrono-fit" class="article-section">
+                    <p class="guide-label">CHRONO FIT</p>
+                    <h2>Use Chrono for time, not a book database.</h2>
+<p>Chrono provides activities, notes, tags and timer history, so it can hold a simple reading-time record alongside work or study. The same core workflow works offline for a paper book or a locally available ebook.</p><p>Chrono is not presented here as an ebook reader, book scanner or automatic page counter. If your priority is managing editions, loans and a large book catalog, use a dedicated reading organizer. Choose Chrono when the question is how much time you deliberately set aside and when those sessions happen.</p>
+
+                </section>
+
+                <section id="answers" class="article-section">
+                    <p class="guide-label">05 · QUICK ANSWERS</p>
+                    <h2>Track Reading Time on Android, briefly.</h2>
+                    <div class="quick-answers">
+                        <div class="quick-answer">
+                            <strong>Can I track a paper book with an Android timer?</strong>
+                            <p>Yes. Start the timer on your phone, put it aside and stop it when you finish reading. No digital copy of the book is required.</p>
+                        </div>
+                        <div class="quick-answer">
+                            <strong>Does Chrono count pages automatically?</strong>
+                            <p>No automatic page-counting feature is assumed here. The workflow tracks time and uses optional notes for your own context.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="related-guides" aria-label="Related guides">
+                    <span class="guide-label">KEEP READING</span>
+                    <div class="related-guide-grid">
+                        <a href="pomodoro-vs-stopwatch-timer.html"><strong>Pomodoro vs Stopwatch: Which Timer Fits?</strong><span aria-hidden="true">→</span></a>
+                        <a href="pomodoro-study-timer-android.html"><strong>Pomodoro Study Timer and Study-Hours Tracker for Android</strong><span aria-hidden="true">→</span></a>
+                        <a href="weekly-time-review.html"><strong>A Weekly Time Review You Can Finish</strong><span aria-hidden="true">→</span></a>
+                    </div>
+                </aside>
+
+                <aside class="product-callout">
+                    <img src="assets/img/chrono-icon.webp" width="256" height="256" alt="" loading="lazy" decoding="async">
+                    <div>
+                        <span class="guide-label">TRY THE WORKFLOW</span>
+                        <strong>Chrono</strong>
+                        <p>Keep a simple reading activity in Chrono and see when your reading sessions actually happen.</p>
+                        <p>Free to start, with optional Plus features. Check Google Play for current pricing and feature limits.</p>
+                    </div>
+                    <a class="btn btn-accent btn-sm" href="https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Dtrack-reading-time-android%26utm_content%3Dfooter" target="_blank" rel="noopener">Get Chrono on Google Play →</a>
+                </aside>
+            </article>
+        </div>
+    </main>
+
+    <footer class="guide-footer">
+        <div class="footer-bottom">
+            <span class="footer-copy"><span class="mark" aria-hidden="true"></span>© 2026 NYXELIUM</span>
+            <div class="footer-legal">
+                <a href="guides.html">ALL GUIDES</a>
+                <a href="index.html">STUDIO HOME</a>
+                <a href="privacy-policy-chrono.html">CHRONO PRIVACY</a>
+            </div>
+            <span>UPDATED · OCTOBER 2026</span>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

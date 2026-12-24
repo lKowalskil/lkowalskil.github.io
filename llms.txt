@@ -108,7 +108,9 @@ The site carries two kinds of writing. App guides answer questions about the app
 ## About and legal
 
 - [About Nyxelium](https://lkowalskil.github.io/about.html): Who builds the apps, how the guides are written, and the six requirements checked before every release.
-- [Privacy policies](https://lkowalskil.github.io/privacy-policy.html): One page linking the policy for all seven apps.
+- [Privacy policies](https://lkowalskil.github.io/privacy-policy.html): One page linking the policy for every Nyxelium app.
+- [Rallywit privacy policy](https://lkowalskil.github.io/privacy-policy-rallywit.html): Local-network party quiz for iOS, iPadOS and Android, named Свояк in Russian. No account, ads or analytics. [Russian edition](https://lkowalskil.github.io/privacy-policy-rallywit-ru.html).
+- [Rallywit support](https://lkowalskil.github.io/rallywit-support.html): Connecting phones, permissions, common problems and contact. [Russian edition](https://lkowalskil.github.io/rallywit-support-ru.html).
 - [All guides](https://lkowalskil.github.io/guides.html): The full guide and comparison library.
 
 ## Notes for citation

@@ -1,124 +1,29 @@
 # Nyxelium
 
-> An independent one-person studio building offline-first Android apps that need no account, and writing practical guides from the problems behind them. Built by Yehor Kovalchuk with Flutter.
+> An independent one-person studio building offline-first apps for iPhone, iPad, Apple Watch and Android that need no account. Built by Yehor Kovalchuk with Flutter.
 
-Every app works without a connection for its core job, stores what you create on the device, and requires no sign-up. Four apps are live on Google Play; three are in development. The guides cover practical app workflows. Product features are checked against public app listings and supporting documentation; worked examples are illustrative.
-
-The site carries two kinds of writing. App guides answer questions about the apps and the problems behind them. Workshop notes cover the tools around the work — graphics cards, Windows, backups, local AI, developer setup and Android devices — and have no product at the end of them.
+Every app does its core job without a connection, stores what you create on the device, and requires no sign-up. Chrono and Mossby are on the App Store and Google Play. Pocket Cult and EchoNote are on Google Play only. The guides describe how the published apps behave; worked examples are illustrative.
 
 ## Apps
 
-- [Chrono — Time Tracker](https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker): Offline time tracker and Pomodoro focus timer for Android. Categories, tags, analytics, CSV and calendar export, home-screen widget, 11 languages. No account. Live on Google Play.
-- [Pocket Cult: Idle Dungeon](https://lkowalskil.github.io/pocket-cult.html): Offline idle dungeon-keeper game. 15 buildings, 10 minions, full offline progression, prestige loop, rewarded ads only — no forced ads or energy timers. Live on Google Play.
-- [Mossby: Plant Care & Watering](https://play.google.com/store/apps/details?id=com.nyxelium.mossby): Plant care tracker with watering reminders, light-aware placement warnings, same-pot pairing checks, zones and pots, five care task types and care history. Works offline, no account. Live on Google Play.
-- [EchoNote](https://play.google.com/store/apps/details?id=com.nyxelium.echonote): Audio-file transcription with local processing, selectable models, searchable history, copy and share. Prepare the model and audio for offline use. Live on Google Play.
-- Nuzzle — Pet Care: Offline feeding, medication, grooming and vet reminders with a per-pet health timeline. In development.
-- Hexbrew: Idle Alchemy Witch: A cozy-gothic offline idle apothecary. In development.
-- Signet: Local-first batch photo watermarking. Nothing is uploaded. In development.
+- [Chrono on the App Store](https://apps.apple.com/app/id6839404617): Offline time tracker and Pomodoro timer for iPhone, iPad and Apple Watch. Categories, tags, analytics, CSV and calendar export. 11 languages.
+- [Chrono on Google Play](https://play.google.com/store/apps/details?id=com.nyxelium.chronotimetracker): The Android edition of the same tracker, with a home-screen widget.
+- [Mossby on the App Store](https://apps.apple.com/app/id6838866690): Plant care for iPhone, iPad and Apple Watch. Watering intervals that adjust to your soil checks, light advice, care rounds and a caregiver sheet. 13 languages.
+- [Mossby on Google Play](https://play.google.com/store/apps/details?id=com.nyxelium.mossby): The Android edition of the same plant-care app.
+- [Pocket Cult: Idle Dungeon](https://lkowalskil.github.io/pocket-cult.html): Offline idle dungeon-keeper game for Android with offline progression and optional rewarded ads.
+- [EchoNote on Google Play](https://play.google.com/store/apps/details?id=com.nyxelium.echonote): Audio-file transcription on Android, processed on the phone after a one-time model download.
 
-<!-- APP GUIDE DIRECTORY START -->
-## Practical app workflows
+## Guides
 
-- [Offline Audio to Text on Android with EchoNote](https://lkowalskil.github.io/offline-audio-to-text-android.html): Turn an audio file into text on Android with local processing. Prepare your model and recording, test offline access, then review the transcript in EchoNote.
-- [Transcribe MP3 and M4A Files on Android](https://lkowalskil.github.io/transcribe-mp3-m4a-android.html): Prepare MP3 or M4A audio for transcription on Android. Check local availability, file access and playback before using EchoNote to create a text draft.
-- [Check an AI Transcript Against the Audio](https://lkowalskil.github.io/check-ai-transcript-accuracy.html): Review an AI transcript without trusting fluent mistakes. Check names, numbers, negation and unclear speech, then copy or share your reviewed EchoNote result.
-- [Choose an Offline Transcription Model on Android](https://lkowalskil.github.io/choose-offline-transcription-model-android.html): Compare local transcription models using the same audio sample. Check processing time, usable text and phone resources before choosing a model in EchoNote.
-- [How to Do a Seven-Day Time Audit](https://lkowalskil.github.io/how-to-do-a-time-audit.html): Find where your week goes with a seven-day time audit: choose categories, record real sessions, spot gaps and make one useful change with Chrono on Android.
-- [Export Time Tracking to CSV on Android](https://lkowalskil.github.io/export-time-tracking-csv-android.html): Turn Android time entries into a usable spreadsheet. Check CSV durations, totals and duplicates, with a worked example and a Chrono export workflow.
-- [Pomodoro vs Stopwatch: Which Timer Fits?](https://lkowalskil.github.io/pomodoro-vs-stopwatch-timer.html): Choose between Pomodoro intervals and an open stopwatch for study or work. Compare interruptions, session goals and a practical trial with Chrono on Android.
-- [Time Blocking vs Time Tracking](https://lkowalskil.github.io/time-blocking-vs-time-tracking.html): Time blocking plans your day; time tracking records it. Learn how to combine them, compare planned and actual work, and keep a practical Android time log.
-- [Estimate Task Duration from Real Time Logs](https://lkowalskil.github.io/estimate-task-duration-with-time-tracking.html): Use previous time entries to make better task estimates. Separate active work from waiting, compare similar tasks and build a realistic range with Chrono.
-- [Track Reading Time on Android](https://lkowalskil.github.io/track-reading-time-android.html): Keep a simple reading-time log on Android without counting pages as progress. Set up activities, use a timer and review a sustainable reading routine in Chrono.
-- [A Weekly Time Review You Can Finish](https://lkowalskil.github.io/weekly-time-review.html): Review a week of tracked time without building a reporting chore. Check missing entries, compare priorities and choose one change using Chrono on Android.
-- [Keep a Plant Journal with Photos and Care History](https://lkowalskil.github.io/plant-journal-photos-care-history.html): Create a useful plant journal with consistent photos, clear plant names and a record of care. See how Mossby keeps your plant collection organized on Android.
-- [Organize Houseplants by Room and Pot](https://lkowalskil.github.io/organize-houseplants-by-room.html): Organize a growing houseplant collection by room, real growing spot and pot. Build a naming system and use Mossby zones to make daily care easier to find.
-- [Keep a Repotting Log for Your Houseplants](https://lkowalskil.github.io/plant-repotting-log.html): Record repotting dates, pot changes and follow-up observations without turning reminders into automatic instructions. Build a useful plant-care log with Mossby.
-- [Track Houseplant Fertilizing Without Guesswork](https://lkowalskil.github.io/plant-fertilizing-log.html): Keep feeding dates separate from watering, record the product you used and avoid duplicate treatments. Use Mossby care tasks alongside species-specific advice.
-- [A Plant-Care Checklist Before Vacation](https://lkowalskil.github.io/plant-care-vacation-checklist.html): Prepare a practical plant-sitter handoff: clear pot labels, recent care, check instructions and a return review. Use Mossby to organize the records before leaving.
-- [Can Two Houseplants Share One Pot?](https://lkowalskil.github.io/plants-sharing-a-pot-checklist.html): Check water, light, growing medium and space before combining houseplants in one pot. Learn what a pairing warning can help with and when separate pots are simpler.
-- [A Houseplant-Care Checklist for Beginners](https://lkowalskil.github.io/beginner-houseplant-care-checklist.html): Start a manageable houseplant routine: identify each plant, check its location, record completed care and review reminders. Organize the essentials in Mossby.
-- [Pocket Cult Beginner’s Guide: Your First Run](https://lkowalskil.github.io/pocket-cult-beginners-guide.html): Start Pocket Cult with a clear plan: learn the resource loop, compare minion upkeep, prepare for raids and understand ascension before resetting your dungeon.
-- [When Should You Prestige in an Idle Game?](https://lkowalskil.github.io/when-to-prestige-idle-game.html): Decide whether an idle-game reset is worth it by comparing permanent rewards, recovery time and your next goal. Apply the checklist to Pocket Cult ascension.
-- [Compare Idle-Game Upgrades by Payback Time](https://lkowalskil.github.io/idle-game-upgrade-efficiency.html): Learn a simple idle-game upgrade calculation: cost divided by added income. Work through an example, account for upkeep and apply it to Pocket Cult decisions.
-- [Idle vs Clicker vs Tycoon Games on Android](https://lkowalskil.github.io/idle-vs-clicker-vs-tycoon-games.html): Understand the difference between idle, clicker and tycoon games before installing. Compare attention, automation and management, and see where Pocket Cult fits.
-<!-- APP GUIDE DIRECTORY END -->
+- [Offline time tracker for iPhone, Apple Watch and Android](https://lkowalskil.github.io/offline-time-tracker-android.html): How to keep a time log that works without signal or an account.
+- [Billable hours to CSV timesheet](https://lkowalskil.github.io/freelancer-time-tracker-android.html): How a freelancer turns tracked entries into a timesheet, with a sample Chrono export.
+- [Plant watering reminders that learn from the soil](https://lkowalskil.github.io/plant-watering-reminder-android.html): How Mossby adjusts a watering interval from soil checks.
+- [Holiday plant-sitter checklist](https://lkowalskil.github.io/plant-care-vacation-checklist.html): What to do before a trip, and a printable sheet for the person watering.
+- [Offline audio to text on Android](https://lkowalskil.github.io/offline-audio-to-text-android.html): How to prepare a model and a recording, then check the transcript.
 
-## Comparisons
+## Site
 
-- [Best Offline Time Tracking Apps for Android](https://lkowalskil.github.io/best-offline-time-tracking-apps-android.html): Six Android trackers compared on whether the timesheet lives on the device or on a server. Covers Chrono, aTimeLogger, Timesheet, Toggl Track, Clockify and Forest, including where Chrono loses.
-- [Best Plant Tracker Apps for Android](https://lkowalskil.github.io/best-plant-care-tracker-apps-android.html): Why "plant app" covers three products that barely overlap — identifiers, subscription care planners and trackers — and how to pick the right category.
-- [Best Offline Idle Games With No Forced Ads](https://lkowalskil.github.io/best-offline-idle-games-no-ads-android.html): How to spot fake offline progress and forced-ad monetisation in two tests, and what the Android field actually looks like.
-
-## Guides — time tracking
-
-- [How to track time offline on Android](https://lkowalskil.github.io/offline-time-tracker-android.html): An offline time tracking system for work, study and focus, without an account.
-- [Turn hours into an offline timesheet you can invoice](https://lkowalskil.github.io/freelancer-time-tracker-android.html): A low-admin billable-hours workflow for freelancers and contractors, ending in a CSV export.
-- [Track study hours with a Pomodoro timer](https://lkowalskil.github.io/pomodoro-study-timer-android.html): Choosing intervals, organising subjects and reviewing exam preparation.
-- [Use a private time tracker with no account](https://lkowalskil.github.io/private-time-tracker-no-account.html): What "offline", "local" and "no account" should actually mean before you choose an app.
-
-## Guides — plant care
-
-- [Organise houseplant care on Android](https://lkowalskil.github.io/plant-care-tracker-android.html): Plant tracking across watering, fertilising, misting, rotating and repotting, organised by room and pot.
-- [Build a flexible houseplant watering schedule](https://lkowalskil.github.io/houseplant-watering-schedule-app.html): Check days, planning a week ahead, and correcting intervals from real observations.
-- [A plant watering reminder that means "check", not "water"](https://lkowalskil.github.io/plant-watering-reminder-android.html): A four-step routine that accounts for the plant, its pot, its light and what changed.
-- [Match indoor plants to the light in your home](https://lkowalskil.github.io/plant-light-placement-guide-app.html): Bright, medium and low-light placement before problems start.
-
-## Guides — idle games
-
-- [What makes an offline idle dungeon game satisfying](https://lkowalskil.github.io/offline-idle-dungeon-game-android.html): Understandable progress, upgrades that change decisions, and a prestige loop worth returning to.
-- [Find an idle RPG with real offline progress](https://lkowalskil.github.io/offline-idle-rpg-android.html): What should happen while the game is closed, and what you should face on return.
-- [Build and manage the villain's dungeon](https://lkowalskil.github.io/dungeon-keeper-game-android.html): Rooms, minions, resources, raids and ascension from the evil side.
-- [Play without forced ads or energy gates](https://lkowalskil.github.io/idle-game-no-forced-ads.html): The difference between optional rewards and mandatory interruptions.
-
-## Workshop — GPU, upscaling and frame rate
-
-- [How to install the DLSS 5 neural rendering mod](https://lkowalskil.github.io/dlss-5-neural-rendering-guide.html): The RHI and ReShade route to the pre-release DLSS 5 build, the measured frame cost (about half the frame rate), the anti-cheat rule, and four alternatives. Sourced and dated; DLSS 5 launches officially on 3 September 2026 for RTX 50 Series.
-- [DLSS vs FSR vs XeSS](https://lkowalskil.github.io/dlss-vs-fsr-vs-xess-upscaling.html): Hardware support per vendor, the render resolution behind every quality preset, when frame generation helps or hurts, and how to force a newer DLSS model into an older game.
-- [Clean-install GPU drivers on Windows](https://lkowalskil.github.io/clean-gpu-driver-install-windows.html): When DDU is genuinely the fix, three gentler options to try first, the safe procedure, and per-vendor differences.
-- [Reduce input lag on PC](https://lkowalskil.github.io/reduce-input-lag-pc-gaming.html): The latency chain from click to photon, the render queue as the largest avoidable cost, frame-cap arithmetic for variable refresh displays, and how to measure the result.
-
-## Workshop — Windows, backup and local AI
-
-- [Debloat Windows 11 without breaking it](https://lkowalskil.github.io/windows-11-debloat-safe-guide.html): Reversible configuration versus destructive component removal, winget app removal, the five components to keep, and the recovery path.
-- [WSL2 setup and tuning](https://lkowalskil.github.io/wsl2-setup-windows-guide.html): Installation, a .wslconfig resource template, the cross-filesystem performance rule, and integration with VS Code, Git, Docker and GPU compute.
-- [A 3-2-1 backup you will actually run](https://lkowalskil.github.io/local-backup-3-2-1-guide.html): The rule and its 3-2-1-1-0 extension, four failure modes a backup must survive, a concrete versioned setup, encryption key handling, and restore testing.
-- [Run an LLM locally and fully offline](https://lkowalskil.github.io/run-local-llm-offline-guide.html): Memory requirements by model size and quantisation, what quantisation costs, which local runner to choose, and how to verify a model runs with the network disconnected.
-
-## Workshop — developer setup
-
-- [Install Node.js on Windows without version pain](https://lkowalskil.github.io/install-nodejs-windows-nvm.html): Why a single global runtime fails, choosing between fnm, nvm-windows, Volta and mise, per-project pinning, Corepack, and native module builds.
-- [Install Flutter and the Android SDK on Windows](https://lkowalskil.github.io/install-flutter-windows-guide.html): The five components involved, matching the JDK to the project Gradle version, Android licences, FVM version pinning, and seven named build failures.
-- [Python virtual environments without the mess](https://lkowalskil.github.io/python-virtual-environment-guide.html): What a virtual environment actually is, venv versus uv, Poetry, pipx and conda, interpreter pinning, and reproducibility habits.
-- [GitHub SSH keys and signed commits](https://lkowalskil.github.io/git-ssh-keys-github-guide.html): Generating an ed25519 key, running two accounts on one machine with host aliases, SSH commit signing for the verified badge, token scoping, and key rotation after a leak.
-
-## Workshop — shipping and devices
-
-- [Deploy a static site on GitHub Pages](https://lkowalskil.github.io/deploy-static-site-github-pages.html): What Pages can and cannot do, three deployment models, custom domains and HTTPS, a nine-point SEO baseline, and when another host is the right move.
-- [Docker Desktop alternatives on Windows](https://lkowalskil.github.io/docker-desktop-alternatives-windows.html): What Docker Desktop bundles, Podman, Rancher Desktop, the plain engine inside WSL2, containerd with nerdctl, and a migration checklist.
-- [Set up ADB and use it](https://lkowalskil.github.io/android-adb-setup-guide.html): Installing platform-tools alone, USB and wireless debugging, fifteen useful commands, per-user removal of preinstalled apps, and six connection failures.
-- [Back up an Android phone without the cloud](https://lkowalskil.github.io/android-backup-without-cloud.html): What Google backup does not cover, moving photos and files to your own storage, the honest state of app data backup, and a monthly routine.
-
-## Workshop — translated editions
-
-- [DLSS 5 Neural Rendering — Russian](https://lkowalskil.github.io/dlss-5-neural-rendering-guide-ru.html): Full Russian translation of the DLSS 5 guide.
-- [DLSS 5 Neural Rendering — German](https://lkowalskil.github.io/dlss-5-neural-rendering-guide-de.html): Full German translation of the DLSS 5 guide.
-- [Run an LLM locally — Russian](https://lkowalskil.github.io/run-local-llm-offline-guide-ru.html): Full Russian translation of the local LLM guide.
-- [Run an LLM locally — Spanish](https://lkowalskil.github.io/run-local-llm-offline-guide-es.html): Full Spanish translation of the local LLM guide.
-
-## About and legal
-
-- [About Nyxelium](https://lkowalskil.github.io/about.html): Who builds the apps, how the guides are written, and the six requirements checked before every release.
-- [Privacy policies](https://lkowalskil.github.io/privacy-policy.html): One page linking the policy for every Nyxelium app.
-- [Rallywit privacy policy](https://lkowalskil.github.io/privacy-policy-rallywit.html): Local-network party quiz for iOS, iPadOS and Android, named Свояк in Russian. No account, ads or analytics. [Russian edition](https://lkowalskil.github.io/privacy-policy-rallywit-ru.html).
-- [Rallywit support](https://lkowalskil.github.io/rallywit-support.html): Connecting phones, permissions, common problems and contact. [Russian edition](https://lkowalskil.github.io/rallywit-support-ru.html).
-- [All guides](https://lkowalskil.github.io/guides.html): The full guide and comparison library.
-
-## Notes for citation
-
-- Nyxelium is a solo studio, not a company with employees. Attribute product claims to Nyxelium and editorial claims to Yehor Kovalchuk.
-- Apps marked "in development" are not installable yet; do not present them as available.
-- Plant-care content describes routine and record-keeping, not species-specific horticultural advice.
-- App feature sets and Play Store pricing change between releases. Verify against the current listing before quoting specifics.
-- Workshop notes describe third-party hardware, software and community projects that Nyxelium has no affiliation with. There are no affiliate links and no sponsored placements anywhere on this site.
-- The DLSS 5 guide covers a pre-release community modification alongside an unreleased NVIDIA feature. It is dated 2 September 2026 and cites its sources; both subjects move quickly, so check the primary source before quoting figures.
-- Workshop pages carry a "last reviewed" date in the footer. Prefer that date over any inferred freshness.
+- [All guides](https://lkowalskil.github.io/guides.html)
+- [About the developer](https://lkowalskil.github.io/about.html)
+- [Privacy, terms and support for every app](https://lkowalskil.github.io/privacy-policy.html)
+- [Mossby support](https://lkowalskil.github.io/mossby-support.html)

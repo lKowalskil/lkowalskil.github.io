@@ -383,7 +383,8 @@
   letter-spacing: -0.035em;
 }
 
-.guide-cluster-head > p:last-child {
+.guide-cluster-head > p:last-child,
+.guide-cluster-note p {
   max-width: 48ch;
   color: var(--muted);
   font-size: 15px;
@@ -686,4 +687,101 @@
   .spec-table th,
   .spec-table td { padding: 13px 14px; }
   .guide-langs { margin-top: 28px; }
+}
+
+/* ── Store buttons: App Store and Google Play side by side ── */
+.store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.store-buttons .btn { justify-content: center; }
+.guide-hero .store-buttons { margin-top: 32px; }
+.product-callout .store-buttons { flex-direction: column; }
+.guide-cluster-head .store-buttons { margin-top: 20px; }
+
+.store-note {
+  max-width: 60ch;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.article-body > .guide-meta { margin-bottom: 40px; color: var(--muted); }
+.article-body > .guide-meta a { color: var(--accent); }
+
+#get-app { scroll-margin-top: 110px; }
+
+/* ── App screenshots inside an article ── */
+.article-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 280px));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.article-shots img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+}
+
+/* ── Checklists ── */
+.article-section .check-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 32px;
+}
+
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--ink);
+}
+
+.table-wrap + p,
+.table-wrap + h3,
+.cmd + p,
+.step-grid + p { margin-top: 28px; }
+
+@media (max-width: 620px) {
+  .store-buttons .btn { width: 100%; }
+  .product-callout .store-buttons { grid-column: 1 / -1; }
+}
+
+/* ── Paper: print the guide, not the site around it ── */
+@media print {
+  .guide-page .site-header,
+  .guide-hero-aside,
+  .article-rail,
+  .store-buttons,
+  .store-note,
+  .article-shots,
+  .related-guides,
+  .product-callout,
+  .guide-footer { display: none; }
+
+  .guide-page { background: none; }
+  .guide-hero,
+  .article-shell { display: block; border: none; }
+  .guide-hero-copy,
+  .article-body { padding: 0; border: none; background: none; }
+  .guide-title { max-width: none; font-size: 28pt; }
+  .article-section + .article-section { margin-top: 20pt; padding-top: 20pt; }
+  .article-section h2 { font-size: 18pt; }
+  .article-section h2,
+  .article-section h3 { break-after: avoid; }
+  .cmd { background: none; color: #000; break-inside: avoid; }
+  .cmd-head { color: #000; }
+  .cmd code { white-space: pre-wrap; }
 }

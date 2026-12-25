@@ -4,28 +4,28 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="Turn an audio file into text on Android with local processing. Prepare your model and recording, test offline access, then review the transcript in EchoNote.">
+    <meta name="description" content="Transcribe MP3, M4A, WAV, FLAC or OGG files on an Android phone without uploading them. Model sizes, memory needs, length limits and how to check the text.">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; upgrade-insecure-requests">
     <meta name="theme-color" content="#101318">
-    <title>Offline Audio to Text on Android with EchoNote · Nyxelium</title>
+    <title>Offline Audio to Text on Android: Models, Sizes and Limits</title>
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Offline Audio to Text on Android with EchoNote">
-    <meta property="og:description" content="Turn an audio file into text on Android with local processing. Prepare your model and recording, test offline access, then review the transcript in EchoNote.">
+    <meta property="og:title" content="Offline Audio to Text on Android: Models, Sizes and Limits">
+    <meta property="og:description" content="Transcribe recordings on your Android phone without uploading them: which model to pick, what it needs, and how to check the result.">
     <meta property="og:url" content="https://lkowalskil.github.io/offline-audio-to-text-android.html">
     <meta property="og:site_name" content="Nyxelium">
-    <meta property="og:image" content="https://lkowalskil.github.io/assets/img/echonote-icon.png">
+    <meta property="og:image" content="https://lkowalskil.github.io/assets/img/nyxelium-social-card.png">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="1024">
-    <meta property="og:image:alt" content="EchoNote audio transcription for Android">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="EchoNote for Android">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Offline Audio to Text on Android with EchoNote">
-    <meta name="twitter:description" content="Turn an audio file into text on Android with local processing. Prepare your model and recording, test offline access, then review the transcript in EchoNote.">
-    <meta name="twitter:image" content="https://lkowalskil.github.io/assets/img/echonote-icon.png">
-    <meta name="twitter:image:alt" content="EchoNote audio transcription for Android">
+    <meta name="twitter:title" content="Offline Audio to Text on Android: Models, Sizes and Limits">
+    <meta name="twitter:description" content="Transcribe recordings on your Android phone without uploading them: which model to pick, what it needs, and how to check the result.">
+    <meta name="twitter:image" content="https://lkowalskil.github.io/assets/img/nyxelium-social-card.png">
+    <meta name="twitter:image:alt" content="EchoNote for Android">
     <link rel="canonical" href="https://lkowalskil.github.io/offline-audio-to-text-android.html">
 
     <link rel="icon" type="image/png" href="assets/img/echonote-icon.png">
@@ -40,52 +40,74 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Article",
-          "headline": "Offline Audio to Text on Android with EchoNote",
-          "description": "Turn an audio file into text on Android with local processing. Prepare your model and recording, test offline access, then review the transcript in EchoNote.",
-          "datePublished": "2026-10-11",
-          "dateModified": "2026-10-11",
-          "mainEntityOfPage": "https://lkowalskil.github.io/offline-audio-to-text-android.html",
-          "image": "https://lkowalskil.github.io/assets/img/echonote-icon.png",
-          "keywords": "Offline Audio to Text on Android with EchoNote",
-          "audience": {
-            "@type": "Audience",
-            "audienceType": "Android users transcribing their own audio files"
+          "@type": "Organization",
+          "@id": "https://lkowalskil.github.io/#organization",
+          "name": "Nyxelium",
+          "url": "https://lkowalskil.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://lkowalskil.github.io/assets/img/nyxelium-logo.png",
+            "width": 512,
+            "height": 512
           },
-          "author": {
-            "@type": "Organization",
-            "name": "Nyxelium",
-            "url": "https://lkowalskil.github.io/"
+          "founder": {
+            "@id": "https://lkowalskil.github.io/about.html#person"
           },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Nyxelium",
-            "url": "https://lkowalskil.github.io/"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Can I transcribe without Wi-Fi?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "EchoNote describes local transcription. Prepare the audio and model first, then verify your installed setup with a short disconnected test."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is the first transcript ready to publish?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Review it against the audio first, especially names, numbers, dates and uncertain passages."
-              }
-            }
+          "sameAs": [
+            "https://github.com/lKowalskil"
           ]
         },
         {
+          "@type": "Person",
+          "@id": "https://lkowalskil.github.io/about.html#person",
+          "name": "Yehor Kovalchuk",
+          "url": "https://lkowalskil.github.io/about.html",
+          "jobTitle": "Mobile app developer",
+          "worksFor": {
+            "@id": "https://lkowalskil.github.io/#organization"
+          },
+          "sameAs": [
+            "https://github.com/lKowalskil"
+          ]
+        },
+        {
+          "@type": "Article",
+          "@id": "https://lkowalskil.github.io/offline-audio-to-text-android.html#article",
+          "headline": "Offline Audio to Text on Android: Models, Sizes and Limits",
+          "description": "Transcribe MP3, M4A, WAV, FLAC or OGG files on an Android phone without uploading them. Model sizes, memory needs, length limits and how to check the text.",
+          "datePublished": "2026-10-11",
+          "dateModified": "2026-12-25",
+          "mainEntityOfPage": "https://lkowalskil.github.io/offline-audio-to-text-android.html",
+          "image": "https://lkowalskil.github.io/assets/img/nyxelium-social-card.png",
+          "inLanguage": "en",
+          "author": {
+            "@id": "https://lkowalskil.github.io/about.html#person"
+          },
+          "publisher": {
+            "@id": "https://lkowalskil.github.io/#organization"
+          }
+        },
+        {
+          "@type": "MobileApplication",
+          "@id": "https://lkowalskil.github.io/offline-audio-to-text-android.html#app",
+          "name": "EchoNote",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "UtilitiesApplication",
+          "description": "Audio-file transcription on the phone itself, for Android.",
+          "image": "https://lkowalskil.github.io/assets/img/echonote-icon.png",
+          "installUrl": "https://play.google.com/store/apps/details?id=com.nyxelium.echonote",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@id": "https://lkowalskil.github.io/#organization"
+          }
+        },
+        {
           "@type": "BreadcrumbList",
+          "@id": "https://lkowalskil.github.io/offline-audio-to-text-android.html#breadcrumb",
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -102,25 +124,10 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Offline Audio to Text on Android with EchoNote",
+              "name": "Offline audio to text",
               "item": "https://lkowalskil.github.io/offline-audio-to-text-android.html"
             }
           ]
-        },
-        {
-          "@type": "MobileApplication",
-          "name": "EchoNote",
-          "operatingSystem": "ANDROID",
-          "applicationCategory": "UtilitiesApplication",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.nyxelium.echonote",
-          "url": "https://play.google.com/store/apps/details?id=com.nyxelium.echonote",
-          "image": "https://lkowalskil.github.io/assets/img/echonote-icon.png",
-          "description": "Audio-file transcription with local processing on Android.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
         }
       ]
     }
@@ -129,6 +136,7 @@
 
 <body class="guide-page">
     <a class="skip-link" href="#article">Skip to the guide</a>
+
     <header class="site-header">
         <a class="header-brand" href="index.html"><span class="mark" aria-hidden="true"></span>NYXELIUM</a>
         <a class="header-back" href="guides.html">← ALL GUIDES</a>
@@ -136,29 +144,33 @@
             <a href="index.html#apps">Apps</a>
             <a href="guides.html">Guides</a>
         </nav>
-        <a class="header-cta" href="https://play.google.com/store/apps/details?id=com.nyxelium.echonote&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Doffline-audio-to-text-android%26utm_content%3Dheader" target="_blank" rel="noopener">Get EchoNote <span aria-hidden="true">→</span></a>
+        <a class="header-cta" href="#get-app">Get EchoNote <span aria-hidden="true">→</span></a>
     </header>
 
     <main>
         <section class="guide-hero">
             <div class="guide-hero-copy">
-                <p class="guide-kicker">PRACTICAL GUIDE · AUDIO TO TEXT</p>
-                <h1 class="guide-title">Offline Audio to Text on Android with EchoNote</h1>
-                <p class="guide-deck">Have the audio file and transcription model available on your phone first. Run a short test with the network off, then transcribe and check the result before sharing it.</p>
+                <p class="guide-kicker">ECHONOTE · AUDIO TO TEXT · 7 MIN READ</p>
+                <h1 class="guide-title">Turn a recording into text, on the phone.</h1>
+                <p class="guide-deck">EchoNote runs Whisper speech recognition on your Android phone, so the recording is not uploaded for transcription. This guide helps you pick a model your phone can handle and check what comes out.</p>
+                <div class="store-buttons">
+                    <a class="btn btn-solid btn-sm" href="https://play.google.com/store/apps/details?id=com.nyxelium.echonote&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Doffline-audio-to-text-android%26utm_content%3Dhero" target="_blank" rel="noopener">Get it on Google Play</a>
+                </div>
+                <p class="store-note">For Android, free to download. The Google Play listing is marked “Contains ads”.</p>
             </div>
-            <aside class="guide-hero-aside" aria-label="Featured app">
+            <aside class="guide-hero-aside" aria-label="About EchoNote">
                 <div class="guide-product">
                     <img src="assets/img/echonote-icon.png" width="256" height="256" alt="EchoNote app icon" decoding="async">
                     <div>
-                        <span class="guide-label">FEATURED TOOL</span>
+                        <span class="guide-label">THE APP</span>
                         <strong>EchoNote</strong>
-                        <p>Audio-file transcription with local processing on Android.</p>
+                        <p>Audio-file transcription on the phone itself, for Android.</p>
                     </div>
                 </div>
                 <ul class="guide-facts">
                     <li>ON-DEVICE TRANSCRIPTION</li>
-                    <li>SELECTABLE MODELS</li>
-                    <li>COMMON AUDIO FORMATS</li>
+                    <li>MP3, M4A, WAV, FLAC, OGG</li>
+                    <li>14 LANGUAGES</li>
                     <li>SEARCHABLE HISTORY</li>
                 </ul>
             </aside>
@@ -169,78 +181,133 @@
                 <div class="article-rail-inner">
                     <p class="guide-label">ON THIS PAGE</p>
                     <nav>
-                        <a href="#prepare-offline">Offline processing still needs local files.</a>
-                        <a href="#first-transcript">Start with a short recording you can verify.</a>
-                        <a href="#review-the-text">Treat the first output as a draft.</a>
-                        <a href="#understand-the-boundary">Choose EchoNote for a file-to-text workflow.</a>
+                        <a href="#choose-model">Which model to choose</a>
+                        <a href="#prepare">Before you go offline</a>
+                        <a href="#compare">Compare two models fairly</a>
+                        <a href="#review">Check the transcript</a>
+                        <a href="#limits">What EchoNote does not do</a>
                         <a href="#answers">Quick answers</a>
                     </nav>
                 </div>
             </aside>
 
             <article class="article-body">
-                <p class="guide-meta">By <a href="about.html">Nyxelium</a>, maker of EchoNote · Updated <time datetime="2026-10-11">2026-10-11</time></p>
-                <section id="prepare-offline" class="article-section">
-                    <p class="guide-label">PREPARE OFFLINE</p>
-                    <h2>Offline processing still needs local files.</h2>
-<p>An audio file visible in a cloud-backed picker is not necessarily stored on your phone. Open the recording and confirm that it plays after disconnecting. Likewise, a transcription app needs its speech model available before local processing can begin.</p><p>EchoNote’s public listing describes on-device transcription with selectable models and support for common audio files. Complete any model preparation in the installed app while you have a connection. Leave space for the recording, model and working files. The amount required depends on your chosen model and audio; a short test is more useful than assuming every Android phone has the same capacity.</p>
+                <p class="guide-meta">By <a href="about.html">Yehor Kovalchuk</a>, developer of EchoNote · Updated <time datetime="2026-12-25">25 December 2026</time></p>
 
+                <section id="choose-model" class="article-section">
+                    <p class="guide-label">01 · MODELS</p>
+                    <h2>Start with Base. Move up only if you need to.</h2>
+                    <p class="lede">Bigger models make fewer mistakes but need more storage, more memory and more time. On most phones the realistic choice is between Base and Small.</p>
+                    <div class="table-wrap">
+                        <table class="spec-table">
+                            <thead><tr><th>Model</th><th>Download</th><th>Phone memory</th><th>Longest file</th><th>Good for</th></tr></thead>
+                            <tbody>
+                                <tr><td>Tiny</td><td>78 MB</td><td>Any supported phone</td><td>2 hours</td><td>Checking that a file works at all</td></tr>
+                                <tr><td>Base</td><td>148 MB</td><td>Any supported phone</td><td>2 hours</td><td>Clear speech, voice memos</td></tr>
+                                <tr><td>Small</td><td>488 MB</td><td>Uses about 850 MB while running</td><td>1 hour</td><td>Interviews, accents, names</td></tr>
+                                <tr><td>Medium</td><td>1.5 GB</td><td>8 GB phones and up</td><td>1 hour</td><td>Difficult audio on a strong phone</td></tr>
+                                <tr><td>Large</td><td>3.1 GB</td><td>12 GB phones and up</td><td>1 hour</td><td>Flagship phones only</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>These are the limits built into EchoNote 1.0.1. You download each model once, inside the app.</p>
                 </section>
 
-                <section id="first-transcript" class="article-section">
-                    <p class="guide-label">FIRST TRANSCRIPT</p>
-                    <h2>Start with a short recording you can verify.</h2>
-<ol><li>Choose a brief audio file with speech you can clearly understand.</li><li>Open EchoNote and select the file using its picker.</li><li>Select an available transcription model appropriate to the phone.</li><li>Run the transcription and compare the text with the recording.</li><li>Repeat the test with the network disabled before depending on it away from connectivity.</li></ol><p>Use your own recording or material you are authorized to process. A successful test shows that this file and setup work on your device. It does not establish an unlimited recording length or a guaranteed processing speed for every future file.</p>
-                    <div class="note"><p>Use EchoNote to select an audio file, choose a local model and turn the recording into a reviewable text draft. <a href="https://play.google.com/store/apps/details?id=com.nyxelium.echonote&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Doffline-audio-to-text-android%26utm_content%3Dworkflow" target="_blank" rel="noopener">Get EchoNote on Google Play →</a></p></div>
+                <section id="prepare" class="article-section">
+                    <p class="guide-label">02 · PREPARE</p>
+                    <h2>Three things to do while you still have Wi-Fi.</h2>
+                    <ol>
+                        <li><strong>Download the model.</strong> Transcription runs offline, but the first download does not.</li>
+                        <li><strong>Make sure the recording is really on the phone.</strong> A file that shows up in a Drive or Photos picker may exist only in the cloud. Save a copy to the device.</li>
+                        <li><strong>Do one test in airplane mode.</strong> A one-minute clip is enough to prove the setup before you depend on it.</li>
+                    </ol>
+                    <p>MP3, M4A, WAV, FLAC and OGG files all work, and EchoNote converts them for you. Converting an MP3 to WAV yourself will not restore quality that the MP3 already lost.</p>
                 </section>
 
-                <section id="review-the-text" class="article-section">
-                    <p class="guide-label">REVIEW THE TEXT</p>
-                    <h2>Treat the first output as a draft.</h2>
-<p>Listen again around names, dates, numbers and phrases where the meaning seems odd. A fluent sentence can still be the wrong sentence. Background sound, overlapping voices and unclear speech can leave uncertainty that formatting cannot fix.</p><p>Keep the original audio while checking the transcript. If a passage cannot be resolved, mark it uncertain instead of inventing words that fit the context. EchoNote provides copying and sharing of results; review first, then deliberately choose where to send the text. Sharing to another service is a separate decision from local transcription.</p>
-
+                <section id="compare" class="article-section">
+                    <p class="guide-label">03 · COMPARE</p>
+                    <h2>Time the corrections, not just the transcription.</h2>
+                    <p>A faster model that needs more fixing can take longer overall. To find out, run the same two-minute clip through two models and time both halves of the job. An invented example:</p>
+                    <div class="table-wrap">
+                        <table class="spec-table">
+                            <thead><tr><th>Model</th><th>Transcribing</th><th>Correcting</th><th>Total</th></tr></thead>
+                            <tbody>
+                                <tr><td>Smaller</td><td>2 min</td><td>8 min</td><td>10 min</td></tr>
+                                <tr><td>Larger</td><td>5 min</td><td>3 min</td><td>8 min</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Use a clip that sounds like your real recordings, with the same room, distance and language. A clean test clip only tells you about clean clips.</p>
                 </section>
 
-                <section id="understand-the-boundary" class="article-section">
-                    <p class="guide-label">UNDERSTAND THE BOUNDARY</p>
-                    <h2>Choose EchoNote for a file-to-text workflow.</h2>
-<p>EchoNote fits the task of selecting recorded audio, processing it on the device and keeping a searchable transcription history. It is useful when you want to work with files already on your phone rather than upload them for processing.</p><p>That does not make every service in the app offline or imply that ads and purchases need no connection. Check the current Play listing and the linked privacy policy for the broader app disclosures. This guide covers the transcription workflow, not automatic meeting attendance, live captions, speaker identification or generated summaries.</p>
+                <section id="review" class="article-section">
+                    <p class="guide-label">04 · REVIEW</p>
+                    <h2>Check the parts that look right.</h2>
+                    <p>Speech recognition rarely produces gibberish. It produces fluent sentences with the wrong word in them, so listen again to the places where one word changes the meaning:</p>
+                    <ul class="check-list">
+                        <li>Numbers that sound alike: fifteen and fifty, thirteen and thirty.</li>
+                        <li>Negatives: “can” and “can’t”, “did” and “didn’t”.</li>
+                        <li>Names, places, product names and abbreviations.</li>
+                        <li>Passages where people talk over each other.</li>
+                        <li>Silence at the start or end, where a model may write words nobody said.</li>
+                    </ul>
+                    <p>If you cannot settle a word by listening, write <code>[unclear 12:40]</code> rather than the likeliest guess. Keep the recording until the text has been used.</p>
+                </section>
 
+                <section id="limits" class="article-section">
+                    <p class="guide-label">05 · LIMITS</p>
+                    <h2>What EchoNote does not do.</h2>
+                    <ul>
+                        <li>It does not label who is speaking.</li>
+                        <li>It does not caption live speech or join meetings. You give it a finished file.</li>
+                        <li>It does not write summaries.</li>
+                        <li>It is not entirely network-free: downloading a model needs a connection, and the Play listing says the app contains ads. Transcription itself runs offline.</li>
+                    </ul>
+                    <p>Recording and transcribing other people may need their consent. Check the rules where you are before you start.</p>
                 </section>
 
                 <section id="answers" class="article-section">
-                    <p class="guide-label">05 · QUICK ANSWERS</p>
-                    <h2>Offline Audio to Text on Android with EchoNote, briefly.</h2>
+                    <p class="guide-label">06 · QUICK ANSWERS</p>
+                    <h2>Quick answers.</h2>
                     <div class="quick-answers">
                         <div class="quick-answer">
-                            <strong>Can I transcribe without Wi-Fi?</strong>
-                            <p>EchoNote describes local transcription. Prepare the audio and model first, then verify your installed setup with a short disconnected test.</p>
+                            <strong>Is my audio uploaded?</strong>
+                            <p>No. Transcription runs on the phone. If you share the text or the file afterwards, that is up to you.</p>
                         </div>
                         <div class="quick-answer">
-                            <strong>Is the first transcript ready to publish?</strong>
-                            <p>Review it against the audio first, especially names, numbers, dates and uncertain passages.</p>
+                            <strong>Which languages are supported?</strong>
+                            <p>The Google Play listing names 14: English, Russian, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Ukrainian, Chinese, Japanese, Korean and Arabic.</p>
+                        </div>
+                        <div class="quick-answer">
+                            <strong>Can I transcribe a three-hour recording?</strong>
+                            <p>Not in one go. Split it first: the limit is two hours with Tiny and Base, and one hour with the larger models.</p>
+                        </div>
+                        <div class="quick-answer">
+                            <strong>Is there an iPhone version?</strong>
+                            <p>No. EchoNote is Android only.</p>
                         </div>
                     </div>
                 </section>
 
-                <aside class="related-guides" aria-label="Related guides">
+                <aside class="related-guides" aria-label="Related pages">
                     <span class="guide-label">KEEP READING</span>
                     <div class="related-guide-grid">
-                        <a href="transcribe-mp3-m4a-android.html"><strong>Transcribe MP3 and M4A Files on Android</strong><span aria-hidden="true">→</span></a>
-                        <a href="check-ai-transcript-accuracy.html"><strong>Check an AI Transcript Against the Audio</strong><span aria-hidden="true">→</span></a>
-                        <a href="choose-offline-transcription-model-android.html"><strong>Choose an Offline Transcription Model on Android</strong><span aria-hidden="true">→</span></a>
+                        <a href="index.html#apps"><strong>All Nyxelium apps</strong><span aria-hidden="true">→</span></a>
+                        <a href="guides.html"><strong>All Nyxelium guides</strong><span aria-hidden="true">→</span></a>
+                        <a href="about.html"><strong>Who makes EchoNote</strong><span aria-hidden="true">→</span></a>
                     </div>
                 </aside>
 
-                <aside class="product-callout">
+                <aside id="get-app" class="product-callout">
                     <img src="assets/img/echonote-icon.png" width="256" height="256" alt="" loading="lazy" decoding="async">
                     <div>
-                        <span class="guide-label">TRY THE WORKFLOW</span>
+                        <span class="guide-label">GET THE APP</span>
                         <strong>EchoNote</strong>
-                        <p>Use EchoNote to select an audio file, choose a local model and turn the recording into a reviewable text draft.</p>
-                        <p>Contains ads and in-app purchases. Prepare the model and audio before offline use; check Google Play for current details.</p>
+                        <p>For Android, free to download. The Google Play listing is marked “Contains ads”.</p>
                     </div>
-                    <a class="btn btn-accent btn-sm" href="https://play.google.com/store/apps/details?id=com.nyxelium.echonote&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Doffline-audio-to-text-android%26utm_content%3Dfooter" target="_blank" rel="noopener">Get EchoNote on Google Play →</a>
+                    <div class="store-buttons">
+                        <a class="btn btn-accent btn-sm" href="https://play.google.com/store/apps/details?id=com.nyxelium.echonote&amp;referrer=utm_source%3Dnyxelium_website%26utm_medium%3Dreferral%26utm_campaign%3Doffline-audio-to-text-android%26utm_content%3Dfooter" target="_blank" rel="noopener">Get it on Google Play</a>
+                    </div>
                 </aside>
             </article>
         </div>
@@ -254,7 +321,7 @@
                 <a href="index.html">STUDIO HOME</a>
                 <a href="https://www.termsfeed.com/live/5ef4eaef-9092-42b5-9425-1f779ab7f893">ECHONOTE PRIVACY</a>
             </div>
-            <span>UPDATED · OCTOBER 2026</span>
+            <span>UPDATED · DECEMBER 2026</span>
         </div>
     </footer>
 

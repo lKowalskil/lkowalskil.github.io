@@ -1,9 +1,18 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  APPS,
+  CORE_PAGES,
+  GUIDE_PAGES,
+  LEGAL_PAGE,
+  MULTI_APP_PAGES,
+  SITEMAP_EXCLUDED,
+  SITE_ORIGIN as siteOrigin,
+  VERIFICATION_FILE,
+} from './site.config.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const siteOrigin = 'https://lkowalskil.github.io';
 const files = (await readdir(root)).filter((file) => file.endsWith('.html'));
 const failures = [];
 const seenTitles = new Map();
@@ -11,6 +20,9 @@ const seenCanonicals = new Map();
 const noindexCanonicals = new Map();
 const alternateSets = new Map();
 const pageLanguages = new Map();
+const pages = new Map();
+const pageIds = new Map();
+const modifiedDates = new Map();
 
 function capture(html, pattern) {
   return html.match(pattern)?.[1]?.replace(/\s+/g, ' ').trim();
@@ -46,6 +58,10 @@ function localPath(url) {
   return url.split('#')[0].split('?')[0];
 }
 
+function anchorTargets(html) {
+  return [...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map((match) => decodeEntities(match[1]));
+}
+
 async function requireLocalTarget(file, value, label) {
   const target = localPath(value);
   if (!target || value.startsWith('mailto:') || value.startsWith('data:') || value.startsWith('#')) return;
@@ -58,11 +74,18 @@ async function requireLocalTarget(file, value, label) {
 }
 
 for (const file of files) {
+  if (file === VERIFICATION_FILE) continue;
   const html = await readFile(resolve(root, file), 'utf8');
-  const isVerification = file === 'google54b3a0eff6175f9b.html';
-  if (isVerification) continue;
+  pages.set(file, html);
+  pageIds.set(file, new Set([...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((match) => match[1])));
+  const dateModified = capture(html, /"dateModified":\s*"(\d{4}-\d{2}-\d{2})/);
+  if (dateModified) modifiedDates.set(canonicalFor(file), dateModified);
 
-  const isLegal = file.startsWith('privacy-policy-') || file.startsWith('terms-') || file.endsWith('-support.html') || file === 'chrono-ios-privacy.html';
+  // Every page belongs to exactly one category, so a new page cannot slip in
+  // without someone deciding what it is and where it is linked from.
+  const isLegal = LEGAL_PAGE.test(file);
+  const categories = [CORE_PAGES.includes(file), GUIDE_PAGES.includes(file), isLegal].filter(Boolean).length;
+  if (categories !== 1) failures.push(`${file}: must be in exactly one category in scripts/site.config.mjs, found ${categories}`);
   const title = capture(html, /<title>([\s\S]*?)<\/title>/i);
   const description = metaContent(html, 'name', 'description');
   const robots = metaContent(html, 'name', 'robots');
@@ -206,29 +229,26 @@ for (const file of files) {
 }
 
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
-const sitemapIndex = await readFile(resolve(root, 'sitemap-index.xml'), 'utf8');
 
-// Schema-aware validators cannot resolve an XSD from the namespace alone, so each
+// Schema-aware validators cannot resolve an XSD from the namespace alone, so the
 // root element has to point at its schema explicitly or they report the sitemap as
 // having no schema at all.
 const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
-const schemaLocations = [
-  ['sitemap.xml', sitemap, 'urlset', `${sitemapNamespace}/sitemap.xsd`],
-  ['sitemap-index.xml', sitemapIndex, 'sitemapindex', `${sitemapNamespace}/siteindex.xsd`],
-];
-for (const [file, xml, rootElement, xsd] of schemaLocations) {
-  if (!xml.includes(`<${rootElement} xmlns="${sitemapNamespace}"`)) {
-    failures.push(`${file}: ${rootElement} must declare the sitemap namespace`);
-  }
-  if (!xml.includes('xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"')) {
-    failures.push(`${file}: missing the XMLSchema-instance namespace`);
-  }
-  if (!xml.includes(`xsi:schemaLocation="${sitemapNamespace} https://www.sitemaps.org${new URL(xsd).pathname}"`)) {
-    failures.push(`${file}: ${rootElement} must declare xsi:schemaLocation for ${xsd}`);
-  }
+if (!sitemap.includes(`<urlset xmlns="${sitemapNamespace}"`)) {
+  failures.push('sitemap.xml: urlset must declare the sitemap namespace');
 }
-for (const match of sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  await requireLocalTarget('sitemap-index.xml', match[1], 'sitemap');
+if (!sitemap.includes('xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"')) {
+  failures.push('sitemap.xml: missing the XMLSchema-instance namespace');
+}
+if (!sitemap.includes(`xsi:schemaLocation="${sitemapNamespace} https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"`)) {
+  failures.push('sitemap.xml: urlset must declare xsi:schemaLocation');
+}
+// One small sitemap needs no index; a second entry point only splits reporting.
+try {
+  await access(resolve(root, 'sitemap-index.xml'));
+  failures.push('sitemap-index.xml: must not exist, sitemap.xml is the only sitemap');
+} catch {
+  // Expected.
 }
 
 const sitemapUrls = new Map();
@@ -237,11 +257,21 @@ for (const match of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^
   if (sitemapUrls.has(loc)) failures.push(`sitemap.xml: duplicate URL ${loc}`);
   sitemapUrls.set(loc, lastmod);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) failures.push(`sitemap.xml: invalid lastmod for ${loc}`);
+  // One day of slack: the author's calendar can be ahead of UTC.
+  if (Date.parse(lastmod) > Date.now() + 86_400_000) failures.push(`sitemap.xml: lastmod is in the future for ${loc}`);
+  if (modifiedDates.has(loc) && modifiedDates.get(loc) !== lastmod) {
+    failures.push(`sitemap.xml: lastmod ${lastmod} disagrees with dateModified ${modifiedDates.get(loc)} for ${loc}`);
+  }
   await requireLocalTarget('sitemap.xml', loc, 'target');
+}
+if (sitemapUrls.size !== [...sitemap.matchAll(/<url>/g)].length) {
+  failures.push('sitemap.xml: every url needs exactly one loc and one lastmod');
 }
 
 for (const [canonical, file] of seenCanonicals) {
-  if (!sitemapUrls.has(canonical)) failures.push(`sitemap.xml: missing canonical for ${file}`);
+  const excluded = SITEMAP_EXCLUDED.includes(file);
+  if (!excluded && !sitemapUrls.has(canonical)) failures.push(`sitemap.xml: missing canonical for ${file}`);
+  if (excluded && sitemapUrls.has(canonical)) failures.push(`sitemap.xml: ${file} is on the exclusion list`);
 }
 for (const [canonical, file] of noindexCanonicals) {
   if (sitemapUrls.has(canonical)) failures.push(`sitemap.xml: noindex page must not be listed (${file})`);
@@ -282,8 +312,9 @@ for (const [file, alternates] of alternateSets) {
 
 const robotsText = await readFile(resolve(root, 'robots.txt'), 'utf8');
 const robotsLines = robotsText.split(/\r?\n/).map((line) => line.trim());
-if (!robotsLines.includes(`Sitemap: ${siteOrigin}/sitemap.xml`)) {
-  failures.push('robots.txt: missing absolute sitemap declaration on a line of its own');
+const sitemapLines = robotsLines.filter((line) => /^sitemap\s*:/i.test(line));
+if (sitemapLines.length !== 1 || sitemapLines[0] !== `Sitemap: ${siteOrigin}/sitemap.xml`) {
+  failures.push(`robots.txt: must declare exactly one sitemap, ${siteOrigin}/sitemap.xml`);
 }
 // robots.txt is one directive per line. A second directive glued onto another's
 // value is not parsed — it is swallowed into the value and silently ignored.
@@ -322,36 +353,87 @@ if (/data-parallax/i.test(interactionScript)) {
   failures.push('assets/js/main.js: scroll parallax must not be reintroduced');
 }
 
-// Orphan pages do not rank: every guide and comparison must be linked from the hub.
-const guideIndex = await readFile(resolve(root, 'guides.html'), 'utf8');
+// Orphan pages do not rank: guides are linked from the guides hub, and policies,
+// terms and support pages from the privacy hub.
+const guideIndex = pages.get('guides.html') ?? '';
 const guideCardCount = [...guideIndex.matchAll(/class="guide-card"/g)].length;
 const hubLinks = new Set(
   [...guideIndex.matchAll(/<a\s+class="guide-card"\s+href="([^"]+)"/g)].map((match) => match[1]),
 );
-const hubExempt = new Set([
-  'index.html',
-  'guides.html',
-  'about.html',
-  '404.html',
-  'pocket-cult.html',
-  'privacy-policy.html',
-  'terms-chrono.html',
-  'terms-mossby.html',
-  'terms-signet.html',
-  'signet-support.html',
-]);
-for (const file of files) {
-  if (file === 'google54b3a0eff6175f9b.html') continue;
-  if (hubExempt.has(file) || file.startsWith('privacy-policy-')) continue;
+for (const file of GUIDE_PAGES) {
+  if (!pages.has(file)) failures.push(`scripts/site.config.mjs: ${file} does not exist`);
   if (!hubLinks.has(file)) failures.push(`guides.html: missing hub link to ${file}`);
 }
 if (guideCardCount !== hubLinks.size) {
   failures.push(`guides.html: ${guideCardCount} guide cards but ${hubLinks.size} unique targets`);
 }
+const legalLinks = new Set(anchorTargets(pages.get('privacy-policy.html') ?? ''));
+for (const file of pages.keys()) {
+  if (!LEGAL_PAGE.test(file)) continue;
+  // A translation may be reached through the original edition instead.
+  const viaTranslation = [...pages.keys()].some((other) => (
+    legalLinks.has(other) && alternateSets.has(other) && alternateSets.has(file)
+    && [...alternateSets.get(other).values()].includes(canonicalFor(file))
+    && anchorTargets(pages.get(other)).includes(file)
+  ));
+  if (!legalLinks.has(file) && !viaTranslation) failures.push(`privacy-policy.html: missing link to ${file}`);
+}
+
+// A link to a section only works while that section exists.
+for (const [file, html] of pages) {
+  for (const href of anchorTargets(html)) {
+    if (!href.includes('#')) continue;
+    if (/^[a-z]+:/i.test(href) && !href.startsWith(`${siteOrigin}/`)) continue;
+    const target = href.startsWith('#') ? file : localPath(href);
+    const id = href.slice(href.indexOf('#') + 1);
+    if (id && pageIds.has(target) && !pageIds.get(target).has(id)) failures.push(`${file}: no section for ${href}`);
+  }
+}
+
+// Store links: Chrono and Mossby pages need the Smart App Banner and both stores.
+const appStoreUrl = (app) => `https://apps.apple.com/app/id${app.appStoreId}`;
+const playUrl = 'https://play.google.com/store/apps/details?';
+const playIdOf = (href) => new URL(href).searchParams.get('id');
+for (const [name, app] of Object.entries(APPS)) {
+  for (const file of [...app.pages, ...MULTI_APP_PAGES]) {
+    const html = pages.get(file);
+    if (!html) {
+      failures.push(`scripts/site.config.mjs: ${file} does not exist`);
+      continue;
+    }
+    const links = anchorTargets(html);
+    if (!links.includes(appStoreUrl(app))) failures.push(`${file}: missing the App Store link for ${name}`);
+    if (!links.some((href) => href.startsWith(playUrl) && playIdOf(href) === app.playId)) {
+      failures.push(`${file}: missing the Google Play link for ${name}`);
+    }
+    if (app.pages.includes(file) && metaContent(html, 'name', 'apple-itunes-app') !== `app-id=${app.appStoreId}`) {
+      failures.push(`${file}: missing the Smart App Banner for ${name}`);
+    }
+  }
+}
+// Play install attribution is per page, so a copied link must not keep the
+// campaign of the page it came from.
+for (const [file, html] of pages) {
+  const campaign = file.replace(/\.html$/, '');
+  for (const href of anchorTargets(html)) {
+    if (!href.startsWith(playUrl)) continue;
+    const referrer = new URLSearchParams(new URL(href).searchParams.get('referrer') ?? '');
+    if (referrer.get('utm_source') !== 'nyxelium_website' || referrer.get('utm_campaign') !== campaign) {
+      failures.push(`${file}: Google Play link needs utm_campaign=${campaign}`);
+    }
+  }
+}
+
+const llms = await readFile(resolve(root, 'llms.txt'), 'utf8');
+for (const match of llms.matchAll(/\]\((https?:[^)]+)\)/g)) await requireLocalTarget('llms.txt', match[1], 'link');
+for (const file of GUIDE_PAGES) {
+  if (!llms.includes(`(${canonicalFor(file)})`)) failures.push(`llms.txt: missing ${file}`);
+}
 
 if (failures.length) {
   console.error(failures.join('\n'));
+  console.error(`\n${failures.length} errors`);
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${files.length - 1} indexable HTML pages, ${guideCardCount} guide cards, metadata, structured data, responsive image safeguards, security controls, local links, robots and sitemap coverage.`);
+  console.log(`0 errors. Validated ${pages.size} HTML pages, ${sitemapUrls.size} sitemap URLs, ${guideCardCount} guide cards, store links, metadata, structured data, local links, robots.txt and llms.txt.`);
 }

@@ -1,0 +1,6 @@
+# GitHub Pages runs Jekyll on this repository and publishes every file it does
+# not exclude. Tooling is not site content, so keep it off the public site.
+exclude:
+  - scripts
+  - docs
+  - README.md

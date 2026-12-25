@@ -62,7 +62,7 @@ for (const file of files) {
   const isVerification = file === 'google54b3a0eff6175f9b.html';
   if (isVerification) continue;
 
-  const isLegal = file.startsWith('privacy-policy-') || file === 'terms-signet.html' || file === 'signet-support.html';
+  const isLegal = file.startsWith('privacy-policy-') || file.startsWith('terms-') || file.endsWith('-support.html') || file === 'chrono-ios-privacy.html';
   const title = capture(html, /<title>([\s\S]*?)<\/title>/i);
   const description = metaContent(html, 'name', 'description');
   const robots = metaContent(html, 'name', 'robots');
@@ -335,6 +335,8 @@ const hubExempt = new Set([
   '404.html',
   'pocket-cult.html',
   'privacy-policy.html',
+  'terms-chrono.html',
+  'terms-mossby.html',
   'terms-signet.html',
   'signet-support.html',
 ]);
